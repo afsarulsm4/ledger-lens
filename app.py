@@ -5,7 +5,8 @@ from pathlib import Path
 from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends, UploadFile
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-from pipeline import units, parse, validate, Invoice, number
+from pipeline import units, parse, validate, Invoice, number, comparable, invoice_blocks
+from collections import Counter
 
 root=Path(os.getenv('DATA_DIR','data'))
 root.mkdir(mode=0o700,exist_ok=True)
@@ -43,12 +44,48 @@ def one(cur):
     if not row: raise HTTPException(404,'Unknown record')
     return dict(row)
 
+def collect(records,index,seen,n,text,row,data,warnings):
+    """Keep complete invoices separate. Merge only probable continuation rows/pages."""
+    key=identity(data)
+    reliable=all(key) and not any(e.startswith('Check OCR') for e in warnings)
+    current=index.get(key) if reliable else None
+    fingerprint=hashlib.sha256(' '.join(text.casefold().split()).encode()).digest()
+    repeated=reliable and fingerprint in seen
+    if reliable: seen.add(fingerprint)
+    if current is not None:
+        previous=records[current][0]
+        complete=all(x.get('total') for x in (previous,data))
+        continuation=row is not None and data['line_items'] and previous['line_items']
+        if repeated or (complete and not continuation):
+            current=None
+    elif (not data['invoice_number'] and not data['supplier_name'] and row is None
+          and records and data['line_items'] and not data['total'] and not warnings
+          and records[-1][1][-1]==n-1 and not records[-1][0]['total']):
+        current=len(records)-1
+    if current is None:
+        if reliable: index[key]=len(records)
+        records.append((data,[n],warnings))
+        return
+    old,refs,issues=records[current]
+    refs.append(n)
+    issues.extend(warnings)
+    for k,v in data.items():
+        if k=='line_items':
+            if v: old[k]=(old[k] or [])+v
+        elif any(e.startswith(('Conflicting '+k+':','Uncertain '+k+':')) for e in issues):
+            old[k]=None
+        elif v and not old[k]:
+            old[k]=v
+        elif v and comparable(k,old[k])!=comparable(k,v):
+            issues.append(f'Conflicting {k}: {old[k]} vs {v}')
+            old[k]=None
+
 def process(doc):
     with db() as q:
         if not q("update documents set status='processing' where id=? and status='queued'",doc).rowcount: return
         info=one(q('select * from documents where id=?',doc))
     try:
-        records={}
+        records,index,seen=[],{},set()
         for n,(location,text,row) in enumerate(units(root/(doc+'.'+info['ext'])),1):
             if not text.strip():
                 if info['ext']!='pdf': raise ValueError('Unreadable source')
@@ -56,32 +93,16 @@ def process(doc):
                     q('insert into sources values(?,?,?,?)',doc,n,location,'[No readable text]')
                     q('update documents set done=? where id=?',n,doc)
                 continue
-            warnings=[]
-            data=parse(text,row,warnings=warnings)
-            identifier=data['invoice_number']
-            group=(str(data['supplier_name']).casefold(),identifier) if identifier else ('unit',n)
-            if any(issue.startswith('Check OCR invoice number') for issue in warnings):
-                group=('uncertain OCR',n)
-            if not identifier and row is None and records and not data['supplier_name'] and data['line_items']:
-                group=next(reversed(records))
-            if group in records:
-                old,refs,issues=records[group]
-                refs.append(n)
-                issues.extend(warnings)
-                for k,v in data.items():
-                    if not v: continue
-                    if k=='line_items': old[k]=(old[k] or [])+v
-                    elif not old[k]: old[k]=v
-                    elif old[k]!=v:
-                        issues.append('Conflicting '+k)
-                        old[k]=None
-            else: records[group]=(data,[n],warnings)
+            for block in invoice_blocks(text) if row is None else [text]:
+                warnings=[]
+                data=parse(block,row,warnings=warnings)
+                collect(records,index,seen,n,block,row,data,warnings)
             with db() as q:
                 q('insert into sources values(?,?,?,?)',doc,n,location,text)
                 q('update documents set done=? where id=?',n,doc)
         if not records: raise ValueError('No readable units')
         with db() as q:
-            for data,refs,issues in records.values():
+            for data,refs,issues in records:
                 q('insert into invoices values(?,?,?,?,?,?)',uid(),doc,1,json.dumps(data),json.dumps(refs),json.dumps(issues+validate(data)))
             q("update documents set status='completed' where id=?",doc)
             q('insert into history values(?,?,?)',doc,time.time(),'completed')
@@ -154,11 +175,14 @@ def identity(d):
 @api.get('/documents/{doc}/results')
 def results(doc:str,offset:int=0,limit:int=50):
     with db() as q:
+        counts=Counter(identity(json.loads(r['payload'])) for r in q('select payload from invoices where doc=?',doc))
         others={identity(json.loads(r['payload'])) for r in q('select payload from invoices where doc<>?',doc)}
         rows=[dict(r) for r in q('select * from invoices where doc=? order by id limit ? offset ?',doc,min(max(limit,1),500),max(offset,0))]
         for r in rows:
             for k in ('payload','refs','errors'): r[k]=json.loads(r[k])
             key=identity(r['payload'])
+            if all(key) and counts[key]>1:
+                r['errors'].append('Possible duplicate invoice within this document. Check source pages or rows.')
             if all(key) and key in others: r['errors'].append('Possible duplicate or supporting record')
         return rows
 
@@ -179,6 +203,15 @@ def edit(invoice:str,change:Edit):
     with db() as q:
         old=one(q('select * from invoices where id=?',invoice))
         issues=validate(d)
+        before=json.loads(old['payload'])
+        for message in json.loads(old['errors']):
+            if message.startswith('Uncertain item '):
+                if d['line_items']==before['line_items']: issues.append(message)
+            elif message.startswith(('Conflicting ','Uncertain ')):
+                field=message.split(':',1)[0].split()[-1]
+                if not d.get(field): issues.append(message)
+            if message.startswith('Check unparsed table row') and d['line_items']==before['line_items']:
+                issues.append(message)
         if not change.confirm_invoice_number and d['invoice_number']==json.loads(old['payload'])['invoice_number']:
             issues.extend(e for e in json.loads(old['errors']) if e.startswith('Check OCR invoice number'))
         if not q('update invoices set revision=revision+1,payload=?,errors=? where id=? and revision=?',
@@ -201,14 +234,14 @@ def compare(left:str,right:str):
         for r in q('select * from invoices where doc in (?,?)',left,right):
             d=json.loads(r['payload'])
             k=identity(d)
-            if any(issue.startswith('Check OCR invoice number') for issue in json.loads(r['errors'])):
+            if any(issue.startswith(('Check OCR invoice number','Conflicting ','Uncertain ','Check unparsed table row')) for issue in json.loads(r['errors'])):
                 uncertain.add(k)
             pair=groups.setdefault(k if all(k) else (r['id'],),[[],[]])
             pair[int(r['doc']==right)].append(d)
     out=[]
     for k,(a,b) in groups.items():
         diff={}
-        if k in uncertain: status='ambiguous'
+        if k in uncertain or len(a)>1 or len(b)>1: status='ambiguous'
         elif not a or not b: status='unmatched'
         elif len(a)!=1 or len(b)!=1: status='ambiguous'
         else:

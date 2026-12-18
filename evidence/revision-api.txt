@@ -1,0 +1,11 @@
+keyword []
+semantic [('0.csv', 0.6417), ('2.csv', 0.4044), ('1.csv', 0.3641)]
+hybrid [('0.csv', 0.6417), ('2.csv', 0.4044), ('1.csv', 0.3641)]
+Semantic and hybrid verification passed
+two_totals
+sources [1] total None items [{'description': 'Cable', 'quantity': '2', 'unit_price': '50', 'amount': '100'}] issues ['Conflicting total: 230 vs 110', 'Missing total', 'Check total']
+same_invoice_twice
+sources [1] total 110 items [{'description': 'Cable', 'quantity': '2', 'unit_price': '50', 'amount': '100'}] issues ['Possible duplicate invoice within this document. Check source pages or rows.', 'Possible duplicate or supporting record']
+sources [2] total 110 items [{'description': 'Cable', 'quantity': '2', 'unit_price': '50', 'amount': '100'}] issues ['Possible duplicate invoice within this document. Check source pages or rows.', 'Possible duplicate or supporting record']
+table
+sources [1] total 110 items [{'description': 'Cable', 'quantity': '2', 'unit_price': '50', 'amount': '100'}] issues ['Possible duplicate or supporting record']

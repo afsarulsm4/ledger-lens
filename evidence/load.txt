@@ -1,0 +1,2 @@
+FastAPI TestClient, SQLite, 4 simultaneous clients, 2 worker threads, 30 CSV and 10 PNG uploads
+40/40 completed with expected total. Elapsed 1.378s, 29.02 files/s, median 0.117s, p95 0.260s.

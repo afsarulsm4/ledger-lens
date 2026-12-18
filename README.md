@@ -20,7 +20,7 @@ The first build downloads large model dependencies. The build cache retains comp
 
 Open [the dashboard](http://127.0.0.1:8000) and enter the APP_TOKEN value from the private file. If you exported APP_TOKEN before deployment, use that value instead. Keep credentials out of screenshots and submissions. Set APP_PORT before deployment if port 8000 is occupied. The [interactive API reference](http://127.0.0.1:8000/docs) accepts an Authorization header containing `Bearer`, a space and the token.
 
-For an existing stack using the generated defaults, inspect status with `docker compose --env-file data/deployment.env ps`. Preserve DB_PASSWORD for the lifetime of the database volume. The containers use PostgreSQL, Redis and Celery. Keyword search and OCR work by default. Set EMBED_MODEL to a model available inside the containers for semantic search. Apple system models require local macOS execution. No remote generative provider is enabled by default.
+For an existing stack using the generated defaults, inspect status with `docker compose --env-file data/deployment.env ps`. Preserve DB_PASSWORD for the lifetime of the database volume. The containers use PostgreSQL, Redis and Celery. Keyword search and OCR work by default. New Compose deployments default to sentence-transformers/all-MiniLM-L6-v2. The first semantic query downloads the model to the shared private cache. Allow outbound model access or set EMBED_MODEL to a preinstalled path inside the containers. Existing deployments keep their settings until updated. Apple system models require local macOS execution. No remote generative provider is enabled by default.
 
 ## Local setup
 
@@ -73,6 +73,7 @@ Use the local setup above for development checks. The semantic test requires an 
 
 ```sh
 python -m unittest -v
+python concurrent_check.py
 python browser_test.py
 python live_ai.py
 python evaluate.py
@@ -84,6 +85,14 @@ python replay.py
 ```
 
 The browser test uses real Playwright Chromium and the compiled bundle, routing requests directly to FastAPI TestClient. It records walkthrough.webm. This tests the UI through persistence, without TCP or Docker. The API replay records separate synthetic requests to walkthrough.cast and packages them as offline HTML. The unit suite and evaluations use temporary SQLite databases and disable external generation. Negative tests deliberately submit unreadable files. The scanned stress run takes several minutes. See tests.log and evaluation.json for evidence.
+
+## Review safeguards and isolated verification
+
+Differing values for one field remain null until reviewed. Read the original source and enter a correction with a reason. Numeric equivalents such as 110 and 110.00 agree. A repeated invoice can appear more than once, each with its own source references and a duplicate warning. Ambiguous groups cannot automatically match another file. Distinct item rows with common spreadsheet headers can still belong to a single invoice.
+
+The parser recognizes four-column item tables with common header aliases and reordered columns. Merged cells, unusual number formats and multi-invoice layouts without repeated header boundaries still require manual review. These changes apply to new processing. No migration rewrites prior records or corrections.
+
+To independently test the revision on a Mac with Swift, Apple Intelligence, Docker and Playwright configured, run `bash verify_revision.sh` after the local setup and frontend build. It runs the strict live probe and browser test, then creates a randomly named Docker project with synthetic data on a loopback port. It checks CSV and OCR jobs and tests semantic and hybrid retrieval against unrelated controls. Its cleanup removes the temporary containers and their test volumes only. The browser test refreshes the local recording on success. See `data/revision-host.log` for results. This does not upgrade a running deployment.
 
 ## Limits and AI disclosure
 

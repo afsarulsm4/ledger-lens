@@ -1,7 +1,7 @@
 [
   {
     "format": "CSV",
-    "seconds": 0.08306808400084265,
+    "seconds": 0.03020979200664442,
     "status": "completed",
     "expected": [
       {
@@ -39,7 +39,7 @@
   },
   {
     "format": "PNG",
-    "seconds": 0.2412795419950271,
+    "seconds": 0.2389359590015374,
     "status": "completed",
     "expected": [
       {
@@ -77,7 +77,7 @@
   },
   {
     "format": "JPEG",
-    "seconds": 0.2409656669915421,
+    "seconds": 0.23666337499162182,
     "status": "completed",
     "expected": [
       {
@@ -115,7 +115,7 @@
   },
   {
     "format": "TIFF",
-    "seconds": 0.24107729199749883,
+    "seconds": 0.24648162499943282,
     "status": "completed",
     "expected": [
       {
@@ -153,7 +153,7 @@
   },
   {
     "format": "PDF",
-    "seconds": 0.07910712499869987,
+    "seconds": 0.138042457998381,
     "status": "completed",
     "expected": [
       {
@@ -219,7 +219,7 @@
   },
   {
     "format": "XLSX",
-    "seconds": 0.1255087919998914,
+    "seconds": 0.18574187500053085,
     "status": "completed",
     "expected": [
       {
@@ -285,7 +285,7 @@
   },
   {
     "format": "XLS",
-    "seconds": 0.06726895899919327,
+    "seconds": 0.06643645900476258,
     "status": "completed",
     "expected": [
       {
@@ -323,7 +323,7 @@
   },
   {
     "format": "SCAN",
-    "seconds": 0.2637545420002425,
+    "seconds": 0.26354066700150725,
     "status": "completed",
     "expected": [
       {
@@ -361,7 +361,7 @@
   },
   {
     "format": "CSV",
-    "seconds": 0.008897084000636823,
+    "seconds": 0.0659051249967888,
     "status": "completed",
     "expected": [
       {
@@ -399,7 +399,7 @@
   },
   {
     "format": "PNG",
-    "seconds": 0.3657509160111658,
+    "seconds": 0.2370109159965068,
     "status": "completed",
     "expected": [
       {
@@ -437,7 +437,7 @@
   },
   {
     "format": "JPEG",
-    "seconds": 0.35814962499716785,
+    "seconds": 0.23397445799491834,
     "status": "completed",
     "expected": [
       {
@@ -475,7 +475,7 @@
   },
   {
     "format": "TIFF",
-    "seconds": 0.31049779200111516,
+    "seconds": 0.24301970799569972,
     "status": "completed",
     "expected": [
       {
@@ -513,7 +513,7 @@
   },
   {
     "format": "PDF",
-    "seconds": 0.07005112500337418,
+    "seconds": 0.06989120799698867,
     "status": "completed",
     "expected": [
       {
@@ -579,7 +579,7 @@
   },
   {
     "format": "XLSX",
-    "seconds": 0.01305920901359059,
+    "seconds": 0.06772070899023674,
     "status": "completed",
     "expected": [
       {
@@ -645,7 +645,7 @@
   },
   {
     "format": "XLS",
-    "seconds": 0.013020124999457039,
+    "seconds": 0.012771834008162841,
     "status": "completed",
     "expected": [
       {
@@ -683,7 +683,7 @@
   },
   {
     "format": "SCAN",
-    "seconds": 0.3297439169982681,
+    "seconds": 0.2634878749959171,
     "status": "completed",
     "expected": [
       {
@@ -721,7 +721,7 @@
   },
   {
     "format": "CSV",
-    "seconds": 0.01150154099741485,
+    "seconds": 0.06552370799181517,
     "status": "completed",
     "expected": [
       {
@@ -759,7 +759,7 @@
   },
   {
     "format": "PNG",
-    "seconds": 0.23841870899195783,
+    "seconds": 0.23971920800977387,
     "status": "completed",
     "expected": [
       {
@@ -797,7 +797,7 @@
   },
   {
     "format": "JPEG",
-    "seconds": 0.24061629100469872,
+    "seconds": 0.23710783300339244,
     "status": "completed",
     "expected": [
       {
@@ -835,7 +835,7 @@
   },
   {
     "format": "TIFF",
-    "seconds": 0.242195291997632,
+    "seconds": 0.2413749999977881,
     "status": "completed",
     "expected": [
       {
@@ -873,7 +873,7 @@
   },
   {
     "format": "PDF",
-    "seconds": 0.07005008400301449,
+    "seconds": 0.06991912498779129,
     "status": "completed",
     "expected": [
       {
@@ -939,7 +939,7 @@
   },
   {
     "format": "XLSX",
-    "seconds": 0.06596550000540446,
+    "seconds": 0.012949540992849506,
     "status": "completed",
     "expected": [
       {
@@ -1005,7 +1005,7 @@
   },
   {
     "format": "XLS",
-    "seconds": 0.0691754160070559,
+    "seconds": 0.07176854200952221,
     "status": "completed",
     "expected": [
       {
@@ -1043,7 +1043,7 @@
   },
   {
     "format": "SCAN",
-    "seconds": 0.2599469999986468,
+    "seconds": 0.26332583400653675,
     "status": "completed",
     "expected": [
       {
@@ -1081,7 +1081,7 @@
   },
   {
     "format": "CSV",
-    "seconds": 0.009440167006687261,
+    "seconds": 0.06538070799433626,
     "status": "completed",
     "expected": [
       {
@@ -1119,7 +1119,7 @@
   },
   {
     "format": "PNG",
-    "seconds": 0.24124258299707435,
+    "seconds": 0.2396851249941392,
     "status": "completed",
     "expected": [
       {
@@ -1157,7 +1157,7 @@
   },
   {
     "format": "JPEG",
-    "seconds": 0.2349931659991853,
+    "seconds": 0.2371236670005601,
     "status": "completed",
     "expected": [
       {
@@ -1195,7 +1195,7 @@
   },
   {
     "format": "TIFF",
-    "seconds": 0.245819500007201,
+    "seconds": 0.24678595901059452,
     "status": "completed",
     "expected": [
       {
@@ -1233,7 +1233,7 @@
   },
   {
     "format": "PDF",
-    "seconds": 0.06984825000108685,
+    "seconds": 0.07088291698892135,
     "status": "completed",
     "expected": [
       {
@@ -1299,7 +1299,7 @@
   },
   {
     "format": "XLSX",
-    "seconds": 0.06869708400336094,
+    "seconds": 0.06739670800743625,
     "status": "completed",
     "expected": [
       {
@@ -1365,7 +1365,7 @@
   },
   {
     "format": "XLS",
-    "seconds": 0.014485124993370846,
+    "seconds": 0.06820354200317524,
     "status": "completed",
     "expected": [
       {
@@ -1403,7 +1403,7 @@
   },
   {
     "format": "SCAN",
-    "seconds": 0.262695542012807,
+    "seconds": 0.2596399580070283,
     "status": "completed",
     "expected": [
       {
@@ -1441,7 +1441,7 @@
   },
   {
     "format": "CSV",
-    "seconds": 0.009209208001266234,
+    "seconds": 0.06614333300967701,
     "status": "completed",
     "expected": [
       {
@@ -1479,7 +1479,7 @@
   },
   {
     "format": "PNG",
-    "seconds": 0.35983191699779127,
+    "seconds": 0.23869779099186417,
     "status": "completed",
     "expected": [
       {
@@ -1517,7 +1517,7 @@
   },
   {
     "format": "JPEG",
-    "seconds": 0.3572403339931043,
+    "seconds": 0.23699741599557456,
     "status": "completed",
     "expected": [
       {
@@ -1555,7 +1555,7 @@
   },
   {
     "format": "TIFF",
-    "seconds": 0.3063616669969633,
+    "seconds": 0.24304862500866875,
     "status": "completed",
     "expected": [
       {
@@ -1593,7 +1593,7 @@
   },
   {
     "format": "PDF",
-    "seconds": 0.06967687500582542,
+    "seconds": 0.07119124999735504,
     "status": "completed",
     "expected": [
       {
@@ -1659,7 +1659,7 @@
   },
   {
     "format": "XLSX",
-    "seconds": 0.06897162500536069,
+    "seconds": 0.06422704200667795,
     "status": "completed",
     "expected": [
       {
@@ -1725,7 +1725,7 @@
   },
   {
     "format": "XLS",
-    "seconds": 0.014237000010325573,
+    "seconds": 0.06959512499452103,
     "status": "completed",
     "expected": [
       {
@@ -1763,7 +1763,7 @@
   },
   {
     "format": "SCAN",
-    "seconds": 0.3820459159906022,
+    "seconds": 0.2611406670039287,
     "status": "completed",
     "expected": [
       {
@@ -1801,7 +1801,7 @@
   },
   {
     "format": "CSV",
-    "seconds": 0.009079625000595115,
+    "seconds": 0.06580370900337584,
     "status": "completed",
     "expected": [
       {
@@ -1839,7 +1839,7 @@
   },
   {
     "format": "PNG",
-    "seconds": 0.2404597080021631,
+    "seconds": 0.24036141599935945,
     "status": "completed",
     "expected": [
       {
@@ -1877,7 +1877,7 @@
   },
   {
     "format": "JPEG",
-    "seconds": 0.24024366699450184,
+    "seconds": 0.23995779200049583,
     "status": "completed",
     "expected": [
       {
@@ -1915,7 +1915,7 @@
   },
   {
     "format": "TIFF",
-    "seconds": 0.2457121659972472,
+    "seconds": 0.24125633299991023,
     "status": "completed",
     "expected": [
       {
@@ -1953,7 +1953,7 @@
   },
   {
     "format": "PDF",
-    "seconds": 0.0703516670037061,
+    "seconds": 0.07036270899698138,
     "status": "completed",
     "expected": [
       {
@@ -2019,7 +2019,7 @@
   },
   {
     "format": "XLSX",
-    "seconds": 0.06759616699127946,
+    "seconds": 0.013509957992937416,
     "status": "completed",
     "expected": [
       {
@@ -2085,7 +2085,7 @@
   },
   {
     "format": "XLS",
-    "seconds": 0.015717667003627867,
+    "seconds": 0.013598042001831345,
     "status": "completed",
     "expected": [
       {
@@ -2123,7 +2123,7 @@
   },
   {
     "format": "SCAN",
-    "seconds": 0.2627300419990206,
+    "seconds": 0.2586957919993438,
     "status": "completed",
     "expected": [
       {
@@ -2161,7 +2161,7 @@
   },
   {
     "format": "CSV",
-    "seconds": 0.06601429100555833,
+    "seconds": 0.06472508399747312,
     "status": "completed",
     "expected": [
       {
@@ -2199,7 +2199,7 @@
   },
   {
     "format": "PNG",
-    "seconds": 0.23524383299809415,
+    "seconds": 0.24191970800166018,
     "status": "completed",
     "expected": [
       {
@@ -2237,7 +2237,7 @@
   },
   {
     "format": "JPEG",
-    "seconds": 0.24008433299604803,
+    "seconds": 0.2378440419997787,
     "status": "completed",
     "expected": [
       {
@@ -2275,7 +2275,7 @@
   },
   {
     "format": "TIFF",
-    "seconds": 0.2440256250120001,
+    "seconds": 0.24625550000928342,
     "status": "completed",
     "expected": [
       {
@@ -2313,7 +2313,7 @@
   },
   {
     "format": "PDF",
-    "seconds": 0.06960224999056663,
+    "seconds": 0.0682152500085067,
     "status": "completed",
     "expected": [
       {
@@ -2379,7 +2379,7 @@
   },
   {
     "format": "XLSX",
-    "seconds": 0.06782145799661521,
+    "seconds": 0.06761391699546948,
     "status": "completed",
     "expected": [
       {
@@ -2445,7 +2445,7 @@
   },
   {
     "format": "XLS",
-    "seconds": 0.014058708009542897,
+    "seconds": 0.014128915994660929,
     "status": "completed",
     "expected": [
       {
@@ -2483,7 +2483,7 @@
   },
   {
     "format": "SCAN",
-    "seconds": 0.2645914589957101,
+    "seconds": 0.25887033400067594,
     "status": "completed",
     "expected": [
       {
@@ -2521,7 +2521,7 @@
   },
   {
     "format": "CSV",
-    "seconds": 0.06643179200182203,
+    "seconds": 0.06670666599529795,
     "status": "completed",
     "expected": [
       {
@@ -2559,7 +2559,7 @@
   },
   {
     "format": "PNG",
-    "seconds": 0.35538216699205805,
+    "seconds": 0.23745775000134017,
     "status": "completed",
     "expected": [
       {
@@ -2597,7 +2597,7 @@
   },
   {
     "format": "JPEG",
-    "seconds": 0.3073867920029443,
+    "seconds": 0.23846812499687076,
     "status": "completed",
     "expected": [
       {
@@ -2635,7 +2635,7 @@
   },
   {
     "format": "TIFF",
-    "seconds": 0.3135850420076167,
+    "seconds": 0.23997283399512526,
     "status": "completed",
     "expected": [
       {
@@ -2673,7 +2673,7 @@
   },
   {
     "format": "PDF",
-    "seconds": 0.06983737500559073,
+    "seconds": 0.01365562500723172,
     "status": "completed",
     "expected": [
       {
@@ -2739,7 +2739,7 @@
   },
   {
     "format": "XLSX",
-    "seconds": 0.06831262500782032,
+    "seconds": 0.06824041600339115,
     "status": "completed",
     "expected": [
       {
@@ -2805,7 +2805,7 @@
   },
   {
     "format": "XLS",
-    "seconds": 0.017563500005053356,
+    "seconds": 0.07169979200989474,
     "status": "completed",
     "expected": [
       {
@@ -2843,7 +2843,7 @@
   },
   {
     "format": "SCAN",
-    "seconds": 0.3237429580040043,
+    "seconds": 0.2599877920001745,
     "status": "completed",
     "expected": [
       {

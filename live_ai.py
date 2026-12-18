@@ -12,4 +12,6 @@ except subprocess.CalledProcessError as exc:
 print(result)
 if result['invoice_number']!='AB423' or result['total']!='125.00':
     raise SystemExit('FAIL: live model did not recover invoice reference and total')
+for field in ('tax','subtotal','invoice_date','line_items'):
+    if result[field] is not None: raise SystemExit('FAIL: unsupported '+field)
 print('Live extraction passed')

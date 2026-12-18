@@ -30,7 +30,7 @@ Ledger Lens turns business documents into searchable invoice records. A reviewer
 
 ## What the evidence establishes
 
-- **Docker** — The host log shows healthy API, Celery worker, Redis and PostgreSQL services. Redis returned PONG, PostgreSQL accepted connections, and the database recorded completed CSV and PNG jobs. The excerpt omits build output and credentials.
+- **Docker** — The pre-revision host log shows healthy API, Celery worker, Redis and PostgreSQL services. Redis returned PONG, PostgreSQL accepted connections, and the database recorded completed CSV and PNG jobs. The excerpt omits build output and credentials.
 - **Browser** — Chromium exercised the compiled frontend with an in-process FastAPI transport. The Docker probe independently exercised the deployed HTTP service. The browser recording does not measure Docker latency.
 - **Accuracy** — All 640 header values matched in the small synthetic dataset. The larger scanned workload matched 977 of 1,000 invoice IDs to the correct page. The two tests use different inputs and scoring criteria.
 - **Generative AI** — The Apple probe recovered the reference and total but also copied the total into an unsupported subtotal. A regression test verifies the subsequent guard against that response pattern. Live inference after that change remains unverified. The measured 64-file evaluation used no generative model.

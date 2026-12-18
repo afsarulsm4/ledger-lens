@@ -67,6 +67,11 @@ def sheets(path,ext):
         import excel
         yield from excel.sheets(path)
 
+class SheetRow(dict):
+    def __init__(self,entries):
+        self.entries=list(entries)
+        super().__init__(self.entries)
+
 def units(path):
     ext=path.suffix[1:].lower()
     if ext in ('csv','xls','xlsx'):
@@ -77,8 +82,8 @@ def units(path):
                 if header is None:
                     header=list(map(key,row))
                     continue
-                values={k:str(v).strip() for k,v in zip(header,row) if k and v is not None}
-                yield f'{name} row {i}', '\n'.join(f'{k}: {v}' for k,v in values.items()),values
+                values=SheetRow((k,str(v).strip()) for k,v in zip(header,row) if k and v is not None)
+                yield f'{name} row {i}', '\n'.join(f'{k}: {v}' for k,v in values.entries),values
     elif ext=='pdf':
         try: import pymupdf
         except ImportError:
@@ -111,47 +116,163 @@ def units(path):
                 im.seek(i)
                 yield f'Frame {i+1}',ocr(im),None
 
+MISSING={'not provided','not known','unavailable','unclear','illegible','pending','unreadable','unknown','n/a','na','none','null','not available','not specified','uncertain','?','-','--','tbd'}
+MONEY={'total','tax','subtotal'}
+HEADERS=tuple(k for k in Invoice.model_fields if k!='line_items')
+EXTRA={
+    'invoice_number':'invoice code|invoice ref|receipt number|bill no',
+    'invoice_date':'issue date|date issued',
+    'supplier_name':'sold by|from|merchant',
+    'customer_name':'billed to|client|sold to',
+    'subtotal':'net amount|net total',
+    'tax':'tax amount|sales tax|gst',
+    'total':'balance due|invoice total|total due|gross total|amount owed',
+    'currency':'billing currency|currency code',
+    'description':'product|service|details|item description|product name',
+    'quantity':'units','unit_price':'rate|unit cost','amount':'line total|extended price'
+}
+for _field,_names in EXTRA.items():
+    aliases[_field]+='|'+_names
+LABELS={label:field for field in HEADERS for label in aliases[field].split('|')}
+LABEL_PATTERN='|'.join(re.escape(k).replace(r'\ ',r'\s+') for k in sorted(LABELS,key=len,reverse=True))
+LABEL=re.compile(r'(?i)(?:^|[|;]\s*|\s{2,}|(?<=\s)(?=(?:'+LABEL_PATTERN+r')\s*[:=]))('+LABEL_PATTERN+r')\.?(?:\s*[:=#]\s*|\s+-\s+|\s+|$)')
+NUMERIC=r'[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?'
+ITEM_ROW=re.compile(r'(?i)^item\s*:\s*(.+?)\s*\|\s*('+NUMERIC+r')\s*\|\s*('+NUMERIC+r')\s*\|\s*('+NUMERIC+r')$')
+
+def placeholder(value):
+    return not value or value.strip().casefold() in MISSING or '?' in value
+
+def comparable(field,value):
+    if field in MONEY and number(value) is not None:
+        return number(value)
+    return ' '.join(value.casefold().split())
+
+def table_columns(line):
+    compact=re.sub(r'(?i)\b(unit price|unit cost|line total|extended price|item description|product name)\b',
+                   lambda m:m[0].replace(' ','_'),line)
+    cols=[key(x) for x in re.split(r'[|\s;,]+',compact.strip(' |;,'))]
+    cols=['amount' if c=='total' else c for c in cols]
+    if len(cols)==4 and set(cols)==set(Item.model_fields):
+        return cols
+
+def table_item(line,columns):
+    # Use column positions from the header. Descriptions may span multiple words.
+    cells=[x.strip() for x in re.split(r'\s*[|;\t]\s*',line.strip(' |;'))]
+    if len(cells)==1:
+        cells=line.split()
+        if len(cells)>=4:
+            i=columns.index('description')
+            cells[i:i+len(cells)-3]=[' '.join(cells[i:i+len(cells)-3])]
+    if len(cells)!=4: return None
+    fields=dict(zip(columns,cells))
+    for k in ('quantity','unit_price','amount'):
+        fields[k]=fields[k].lstrip('$€£৳')
+        if number(fields[k]) is None: return None
+    return Item(**fields)
+
 def parse(s,row=None,*,warnings=None):
+    issues=warnings if warnings is not None else []
     data={}
+    blocked=set()
     items=[]
+    def add(field,value):
+        if field not in HEADERS or field in blocked: return
+        value=value.strip()
+        if placeholder(value):
+            blocked.add(field)
+            data.pop(field,None)
+            issues.append(f'Uncertain {field}: {value or "blank"}')
+            return
+        if field in MONEY:
+            match=re.fullmatch(r'(?:[A-Z]{3}\s+|[$€£৳])?('+NUMERIC+r')(?:\s+[A-Z]{3})?',value)
+            if match:
+                value=match[1].lstrip('+')
+            elif number(value) is None:
+                blocked.add(field)
+                data.pop(field,None)
+                issues.append(f'Uncertain {field}: {value}')
+                return
+        if field in data and comparable(field,value)!=comparable(field,data[field]):
+            issues.append(f'Conflicting {field}: {data[field]} vs {value}')
+            data.pop(field)
+            blocked.add(field)
+        else:
+            data.setdefault(field,value)
+
+    unknown=[]
     if row is not None:
-        data={k:v for k,v in row.items() if k in Invoice.model_fields and k!='line_items' and v}
+        for k,v in getattr(row,'entries',row.items()):
+            if k in HEADERS and v: add(k,v)
+            elif k not in aliases and v: unknown.append((k,v))
         if row.get('description'): items.append(Item.model_validate(row))
     else:
+        columns=pending=None
         for line in s.splitlines():
             line=line.strip()
-            match=re.match(r'(?i)^item\s*:\s*(.+?)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)$',line)
+            if not line: continue
+            match=ITEM_ROW.fullmatch(line)
             if match:
                 items.append(Item(**dict(zip(Item.model_fields,match.groups()))))
                 continue
-            for k in list(Invoice.model_fields)[:-1]:
-                m=re.match(r'(?i)^(?:'+aliases[k]+r')\.?\s*(?:[:#=-]\s*|\s+)(.+)$',line)
-                if m:
-                    data[k]=m[1].strip()
-                    break
-    if os.getenv('AI_LABELS')=='1':
+            layout=table_columns(line)
+            if layout:
+                columns=layout
+                pending=None
+                continue
+            if columns:
+                item=table_item(line,columns)
+                if item:
+                    items.append(item)
+                    continue
+            labels=list(LABEL.finditer(line))
+            if labels and labels[0].start()==0:
+                columns=pending=None
+                for i,m in enumerate(labels):
+                    k=LABELS[' '.join(m[1].lower().split())]
+                    end=labels[i+1].start() if i+1<len(labels) else len(line)
+                    v=line[m.end():end].strip(' |;')
+                    if v: add(k,v)
+                    else: pending=k
+                continue
+            if pending and ':' not in line:
+                add(pending,line)
+                pending=None
+            elif columns and any(c.isdigit() for c in line):
+                issues.append('Check unparsed table row: '+line[:120])
+            elif ':' in line:
+                k,v=line.split(':',1)
+                if k.strip() and v.strip(): unknown.append((k.strip(),v.strip()))
+    if os.getenv('AI_LABELS')=='1' and unknown:
         import semantic
-        pairs={k.strip():v.strip() for line in s.splitlines() if ':' in line
-               for k,v in [line.split(':',1)] if k.strip() and v.strip() and key(k) not in aliases}
-        if pairs:
-            for label,field,score in semantic.infer(list(pairs)):
-                if score>=0.72 and not data.get(field):
-                    data[field]=pairs[label]
+        try:
+            inferred={label:k for label,k,score in semantic.infer(list(dict.fromkeys(k for k,v in unknown))) if score>=0.72}
+            for label,v in unknown:
+                if label in inferred: add(inferred[label],v)
+        except (ImportError,RuntimeError,OSError,subprocess.SubprocessError):
+            issues.append('Label model unavailable. Review extracted fields.')
+    for i,item in enumerate(items,1):
+        for k in Item.model_fields:
+            v=getattr(item,k)
+            if placeholder(v) or (k!='description' and number(v) is None):
+                setattr(item,k,None)
+                issues.append(f'Uncertain item {i} {k}: {v or "blank"}')
     data['line_items']=items or None
     result=Invoice(**data)
     try:
         enrich(result,s,row)
-        # One occurrence of the amount cannot prove two separate financial fields.
-        if (not data.get('subtotal') and result.subtotal and result.subtotal==result.total
-                and s.count(result.total)==1 and not re.search(r'(?i)\bsub[ -]?total\b',s)):
-            result.subtotal=None
     except (subprocess.SubprocessError, OSError, httpx.HTTPError, ValueError, IndexError, KeyError, TypeError) as exc:
         if warnings is None: raise
-        warnings.append('Generative extraction unavailable ('+type(exc).__name__+'). Review rule-based values.')
-    if isinstance(s,OCRText) and warnings is not None and result.invoice_number:
-        # Letters and digits may both be valid, so do not silently substitute characters.
-        if re.search(r'(?i)(?:[oO][0-9]|[0-9][oO]|[oO]{2,})',result.invoice_number):
-            warnings.append('Check OCR invoice number against the original. Letter O and digit 0 may be confused.')
+        issues.append('Generative extraction unavailable ('+type(exc).__name__+'). Review rule-based values.')
+    # A model cannot resolve conflicting evidence by choosing one of the candidates.
+    for k in HEADERS:
+        value=getattr(result,k)
+        if k in blocked or placeholder(value) or (k in MONEY and number(value) is None):
+            setattr(result,k,None)
+    if (not data.get('subtotal') and result.subtotal and result.subtotal==result.total
+            and s.count(result.total)==1 and not re.search(r'(?i)\bsub[ -]?total\b',s)):
+        result.subtotal=None
+    if isinstance(s,OCRText) and result.invoice_number and re.search(r'(?i)(?:o[0-9]|[0-9]o|oo)',result.invoice_number):
+        issues.append('Check OCR invoice number against the original. Letter O and digit 0 may be confused.')
     return result.model_dump()
 
 def enrich(result,s,row):
@@ -169,8 +290,8 @@ def enrich(result,s,row):
         candidate=Invoice.model_validate_json(response.raise_for_status().json()['choices'][0]['message']['content'])
         for k,v in candidate.model_dump().items():
             if k=='line_items' and v:
-                supported=[Item(**item) for item in v if any(item.values()) and all(x in s for x in item.values() if x)]
-                if supported: result.line_items=supported
+                supported=[Item(**item) for item in v if any(item.values()) and all(not placeholder(x) and x in s and (key=='description' or number(x) is not None) for key,x in item.items() if x is not None)]
+                if supported and not result.line_items: result.line_items=supported
             elif isinstance(v,str) and v and v in s and not getattr(result,k):
                 setattr(result,k,v)
 
@@ -196,8 +317,23 @@ def validate(d):
     if None not in (sub,tax,total): compare('Total',sub+tax,total)
     amounts=[]
     for i,item in enumerate(d['line_items'] or [],1):
+        if not item.get('description'): errors.append(f'Row {i} missing description')
         q,p,a=[read(item,k,f'Row {i} ') for k in ('quantity','unit_price','amount')]
         if None not in (q,p,a): compare(f'Row {i}',q*p,a)
         amounts.append(a)
     if amounts and None not in amounts and sub is not None: compare('Subtotal',sum(amounts),sub)
     return errors
+
+def invoice_blocks(text):
+    """Split only repeated invoice starts with separate supplier and total evidence."""
+    starts=[m.start() for m in re.finditer(r'(?im)^[ \t]*(?:invoice number|invoice no\.?|invoice #|invoice id|receipt no)\s*[:#= -]',text)]
+    if len(starts)<2:
+        return [text]
+    bounds=[0,*starts[1:],len(text)]
+    parts=[text[a:b] for a,b in zip(bounds,bounds[1:])]
+    for part in parts:
+        labels={LABELS[' '.join(m[1].lower().split())] for line in part.splitlines()
+                for m in LABEL.finditer(line.strip())}
+        if not {'supplier_name','total'}<=labels:
+            return [text]
+    return [type(text)(p.strip()) for p in parts]
