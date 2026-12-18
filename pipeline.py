@@ -32,6 +32,9 @@ def key(s):
     s=str(s).strip().lower().replace('_',' ').rstrip('.')
     return next((k for k,v in aliases.items() if s in v.split('|')),s)
 
+class OCRText(str):
+    """Source marker retained until extraction so native text stays untouched."""
+
 def ocr(im):
     if im.width*im.height > 40000000:
         raise ValueError('Image too large')
@@ -40,8 +43,8 @@ def ocr(im):
         im=im.resize((im.width*2,im.height*2))
     buf=io.BytesIO()
     im.save(buf,'PNG')
-    return subprocess.run(['tesseract','stdin','stdout','--psm','6'],input=buf.getvalue(),
-        capture_output=True,timeout=90,check=True).stdout.decode().strip()
+    return OCRText(subprocess.run(['tesseract','stdin','stdout','--psm','6'],input=buf.getvalue(),
+        capture_output=True,timeout=90,check=True).stdout.decode().strip())
 
 def sheets(path,ext):
     if ext=='csv':
@@ -132,6 +135,10 @@ def parse(s,row=None,*,warnings=None):
     except (subprocess.SubprocessError, OSError, httpx.HTTPError, ValueError, IndexError, KeyError, TypeError) as exc:
         if warnings is None: raise
         warnings.append('Generative extraction unavailable ('+type(exc).__name__+'). Review rule-based values.')
+    if isinstance(s,OCRText) and warnings is not None and result.invoice_number:
+        # Letters and digits may both be valid, so do not silently substitute characters.
+        if re.search(r'(?i)(?:[oO][0-9]|[0-9][oO]|[oO]{2,})',result.invoice_number):
+            warnings.append('Check OCR invoice number against the original. Letter O and digit 0 may be confused.')
     return result.model_dump()
 
 def enrich(result,s,row):

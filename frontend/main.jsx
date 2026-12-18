@@ -17,7 +17,7 @@ function Review({doc,onError}){
     try{
       const form=new FormData(e.target)
       const payload=Object.fromEntries(Object.keys(r.payload).map(k=>[k,k==='line_items'?JSON.parse(form.get(k)):form.get(k)||null]))
-      await call('invoices/'+r.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:r.revision,payload,reason:form.get('reason')})})
+      await call('invoices/'+r.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:r.revision,payload,confirm_invoice_number:form.has('confirmed'),reason:form.get('reason')})})
       await load()
     }catch(err){onError(err)}
   }
@@ -30,6 +30,7 @@ function Review({doc,onError}){
       {r.refs.map(n=><button type="button" key={n} onClick={()=>call('documents/'+doc+'/sources/'+n).then(setSource).catch(onError)}>Source {n}</button>)}
       <div className="fields">{Object.entries(r.payload).map(([k,v])=><label key={k}>{k.replaceAll('_',' ')}
       {k==='line_items'?<textarea name={k} rows="6" defaultValue={JSON.stringify(v,null,2)}/>:<input name={k} defaultValue={v??''}/>}</label>)}</div>
+      {r.errors.some(e=>e.startsWith('Check OCR invoice number'))&&<p><label><input type="checkbox" name="confirmed"/> I checked the invoice number against the original</label></p>}
       <input required name="reason" placeholder="Reason for correction"/> <button>Save correction</button>
     </form>)}</section>
 }

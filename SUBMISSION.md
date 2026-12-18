@@ -15,3 +15,5 @@
 ## Scope of verification
 
 The measured suite uses synthetic data, SQLite and local workers. The browser uses an intercepted HTTP transport backed by the real FastAPI application. The deployment probe has passed in-process. Docker deployment requires an installed engine. See [security notes](SECURITY.md) for limitations and audit provenance.
+
+The final local automated run passed 21 tests without skips. The Chromium recording predates the OCR confirmation control. That control's API behavior was verified separately. The initial live Apple generation returned invalid JSON. A structured generation helper compiled, but an independent successful inference is still required. Run bash verify_host.sh to repeat Chromium, generation and Docker availability checks. The browser and generation logs are saved separately under data/. Docker was unavailable on the host. Run bash deploy.sh with a running Docker engine to verify deployment.

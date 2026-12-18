@@ -180,3 +180,23 @@ class Tests(unittest.TestCase):
             result=parse('Orbit')
             self.assertIsNone(result['customer_name'])
             self.assertIsNone(result['line_items'])
+    def test_ocr_ambiguity(self):
+        from pipeline import OCRText
+        for source,expected in [(OCRText('Invoice Number: INVO0012'),True),('Invoice Number: INVO0012',False)]:
+            warnings=[]
+            self.assertEqual(parse(source,warnings=warnings)['invoice_number'],'INVO0012')
+            self.assertEqual(bool(warnings),expected)
+    def test_ocr_review_gate(self):
+        from unittest.mock import patch
+        from pipeline import OCRText
+        with patch('app.units',side_effect=lambda path:iter([('Frame 1',OCRText(sample.replace('INV123','INVO0012')),None)])):
+            a,b=api.post(base+'/batches',files=[('files',('a.jpg',b'x')),('files',('b.jpg',b'x'))]).json()['documents']
+            for doc in (a,b): self.assertEqual(wait(doc)['status'],'completed')
+        url=f'{base}/compare?left={a}&right={b}'
+        self.assertEqual(api.get(url).json()[0]['status'],'ambiguous')
+        for doc in (a,b):
+            row=api.get(f'{base}/documents/{doc}/results').json()[0]
+            row['reason']='Verified original invoice number'
+            row['confirm_invoice_number']=True
+            self.assertEqual(api.patch(base+'/invoices/'+row['id'],json=row).status_code,200)
+        self.assertEqual(api.get(url).json()[0]['status'],'matched')

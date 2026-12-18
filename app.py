@@ -60,6 +60,8 @@ def process(doc):
             data=parse(text,row,warnings=warnings)
             identifier=data['invoice_number']
             group=(str(data['supplier_name']).casefold(),identifier) if identifier else ('unit',n)
+            if any(issue.startswith('Check OCR invoice number') for issue in warnings):
+                group=('uncertain OCR',n)
             if not identifier and row is None and records and not data['supplier_name'] and data['line_items']:
                 group=next(reversed(records))
             if group in records:
@@ -165,6 +167,7 @@ def source(doc:str,n:int):
     with db() as q: return one(q('select * from sources where doc=? and n=?',doc,n))
 
 class Edit(BaseModel):
+    confirm_invoice_number:bool=False
     revision:int
     reason:str
     payload:Invoice
@@ -175,8 +178,11 @@ def edit(invoice:str,change:Edit):
     d=change.payload.model_dump()
     with db() as q:
         old=one(q('select * from invoices where id=?',invoice))
+        issues=validate(d)
+        if not change.confirm_invoice_number and d['invoice_number']==json.loads(old['payload'])['invoice_number']:
+            issues.extend(e for e in json.loads(old['errors']) if e.startswith('Check OCR invoice number'))
         if not q('update invoices set revision=revision+1,payload=?,errors=? where id=? and revision=?',
-                 json.dumps(d),json.dumps(validate(d)),invoice,change.revision).rowcount:
+                 json.dumps(d),json.dumps(issues),invoice,change.revision).rowcount:
             raise HTTPException(409,'Refresh before editing')
         q('delete from embeddings where doc=?',old['doc'])
         q('insert into history values(?,?,?)',old['doc'],time.time(),json.dumps({'before':old,'change':change.model_dump()}))
@@ -191,15 +197,19 @@ def compare(left:str,right:str):
     if left==right: raise HTTPException(422,'Choose different documents')
     groups={}
     with db() as q:
+        uncertain=set()
         for r in q('select * from invoices where doc in (?,?)',left,right):
             d=json.loads(r['payload'])
             k=identity(d)
+            if any(issue.startswith('Check OCR invoice number') for issue in json.loads(r['errors'])):
+                uncertain.add(k)
             pair=groups.setdefault(k if all(k) else (r['id'],),[[],[]])
             pair[int(r['doc']==right)].append(d)
     out=[]
     for k,(a,b) in groups.items():
         diff={}
-        if not a or not b: status='unmatched'
+        if k in uncertain: status='ambiguous'
+        elif not a or not b: status='unmatched'
         elif len(a)!=1 or len(b)!=1: status='ambiguous'
         else:
             for field,x in a[0].items():

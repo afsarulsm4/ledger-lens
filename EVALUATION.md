@@ -21,3 +21,9 @@ Label embedding model apple-en . Tesseract OCR. No generative model. Repeated PD
 Local digital PDF stress test passed. 1,000 pages, 1,000 unique IDs verified. Upload through completion took 1.734 seconds using PyMuPDF and SQLite. Synthetic text only, no OCR or LLM.
 
 Exact line items matched 80 of 80 expected, with 80 predicted. Precision 100.0%, recall 100.0%, F1 100.0%. The fixture has one Cable purchase of two units per invoice. Matches require the correct invoice ID, description, quantity, unit price and amount. Multiple-item generalization is unmeasured.
+
+## Scanned PDF stress test
+
+One 48,766,285-byte PDF containing 1,000 synthetic JPEG scans was processed with PyMuPDF, Tesseract and SQLite. All 1,000 pages yielded records in 215.731 seconds. **724 of 1,000 invoice IDs matched their page exactly (72.4%).** The test uses zero-padded invoice numbers and measures a different workload from the small eight-scan group above. Sampled failures included letter O and digit 0 substitutions and extra characters.
+
+After measurement, a review flag was added for ambiguous O/0 patterns in OCR invoice numbers. The system keeps the source value, blocks automatic comparison matches for flagged records and supports explicit reviewer confirmation. Two regression tests exercise the flag and comparison behavior. The flag does not correct OCR characters. The full scan was not repeated after this change.
