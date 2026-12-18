@@ -1,0 +1,2274 @@
+[
+  {
+    "format": "CSV",
+    "seconds": 0.0299654999980703,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV300",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV300",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PNG",
+    "seconds": 0.4293837919976795,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV301",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "102",
+        "tax": "10",
+        "total": "112",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV301",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "102",
+        "tax": "10",
+        "total": "112",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "51",
+            "amount": "102"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "JPEG",
+    "seconds": 0.24164962500799447,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV302",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "104",
+        "tax": "10",
+        "total": "114",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV302",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "104",
+        "tax": "10",
+        "total": "114",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "52",
+            "amount": "104"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "TIFF",
+    "seconds": 0.2441278339974815,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV303",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "106",
+        "tax": "10",
+        "total": "116",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV303",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "106",
+        "tax": "10",
+        "total": "116",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "53",
+            "amount": "106"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PDF",
+    "seconds": 0.18307075000484474,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "XLSX",
+    "seconds": 0.06609695800580084,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "CSV",
+    "seconds": 0.009626625003875233,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV306",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "112",
+        "tax": "10",
+        "total": "122",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV306",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "112",
+        "tax": "10",
+        "total": "122",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "56",
+            "amount": "112"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PNG",
+    "seconds": 0.24173070798860863,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV307",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "114",
+        "tax": "10",
+        "total": "124",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV307",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "114",
+        "tax": "10",
+        "total": "124",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "57",
+            "amount": "114"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "JPEG",
+    "seconds": 0.24380187499627937,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV308",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "116",
+        "tax": "10",
+        "total": "126",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV308",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "116",
+        "tax": "10",
+        "total": "126",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "58",
+            "amount": "116"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "TIFF",
+    "seconds": 0.4602816249971511,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV309",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "118",
+        "tax": "10",
+        "total": "128",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV309",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "118",
+        "tax": "10",
+        "total": "128",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "59",
+            "amount": "118"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PDF",
+    "seconds": 0.28502404200844467,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "XLSX",
+    "seconds": 0.0705461670004297,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "CSV",
+    "seconds": 0.06776595799601637,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV312",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "124",
+        "tax": "10",
+        "total": "134",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV312",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "124",
+        "tax": "10",
+        "total": "134",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "62",
+            "amount": "124"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PNG",
+    "seconds": 0.3588829999935115,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV313",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "126",
+        "tax": "10",
+        "total": "136",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV313",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "126",
+        "tax": "10",
+        "total": "136",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "63",
+            "amount": "126"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "JPEG",
+    "seconds": 0.2344031250104308,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV314",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "128",
+        "tax": "10",
+        "total": "138",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV314",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "128",
+        "tax": "10",
+        "total": "138",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "64",
+            "amount": "128"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "TIFF",
+    "seconds": 0.24750762499752454,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV315",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "130",
+        "tax": "10",
+        "total": "140",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV315",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "130",
+        "tax": "10",
+        "total": "140",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "65",
+            "amount": "130"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PDF",
+    "seconds": 0.18301441699441057,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "XLSX",
+    "seconds": 0.06722445899504237,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "CSV",
+    "seconds": 0.06217087499680929,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV318",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "136",
+        "tax": "10",
+        "total": "146",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV318",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "136",
+        "tax": "10",
+        "total": "146",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "68",
+            "amount": "136"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PNG",
+    "seconds": 0.24154908300261013,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV319",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "138",
+        "tax": "10",
+        "total": "148",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV319",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "138",
+        "tax": "10",
+        "total": "148",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "69",
+            "amount": "138"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "JPEG",
+    "seconds": 0.2380950000078883,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV320",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "140",
+        "tax": "10",
+        "total": "150",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV320",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "140",
+        "tax": "10",
+        "total": "150",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "70",
+            "amount": "140"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "TIFF",
+    "seconds": 0.36599237500922754,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV321",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "142",
+        "tax": "10",
+        "total": "152",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV321",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "142",
+        "tax": "10",
+        "total": "152",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "71",
+            "amount": "142"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PDF",
+    "seconds": 0.18431299999065232,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "XLSX",
+    "seconds": 0.06651295800111257,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "CSV",
+    "seconds": 0.0653733750077663,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV324",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "148",
+        "tax": "10",
+        "total": "158",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV324",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "148",
+        "tax": "10",
+        "total": "158",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "74",
+            "amount": "148"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PNG",
+    "seconds": 0.3563318750093458,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV325",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "150",
+        "tax": "10",
+        "total": "160",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV325",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "150",
+        "tax": "10",
+        "total": "160",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "75",
+            "amount": "150"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "JPEG",
+    "seconds": 0.23908408300485462,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV326",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "152",
+        "tax": "10",
+        "total": "162",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV326",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "152",
+        "tax": "10",
+        "total": "162",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "76",
+            "amount": "152"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "TIFF",
+    "seconds": 0.24509108399797697,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV327",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "154",
+        "tax": "10",
+        "total": "164",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV327",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "154",
+        "tax": "10",
+        "total": "164",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "77",
+            "amount": "154"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PDF",
+    "seconds": 0.1817886670032749,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "XLSX",
+    "seconds": 0.06539124999835622,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "CSV",
+    "seconds": 0.06459470899426378,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV330",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "160",
+        "tax": "10",
+        "total": "170",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV330",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "160",
+        "tax": "10",
+        "total": "170",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "80",
+            "amount": "160"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PNG",
+    "seconds": 0.23940104099165183,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV331",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "162",
+        "tax": "10",
+        "total": "172",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV331",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "162",
+        "tax": "10",
+        "total": "172",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "81",
+            "amount": "162"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "JPEG",
+    "seconds": 0.24113208299968392,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV332",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "164",
+        "tax": "10",
+        "total": "174",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV332",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "164",
+        "tax": "10",
+        "total": "174",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "82",
+            "amount": "164"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "TIFF",
+    "seconds": 0.37126795800577383,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV333",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "166",
+        "tax": "10",
+        "total": "176",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV333",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "166",
+        "tax": "10",
+        "total": "176",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "83",
+            "amount": "166"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PDF",
+    "seconds": 0.18418895899958443,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "XLSX",
+    "seconds": 0.06657650000124704,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "CSV",
+    "seconds": 0.0668231250019744,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV336",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "172",
+        "tax": "10",
+        "total": "182",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV336",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "River",
+        "customer_name": "Lake",
+        "subtotal": "172",
+        "tax": "10",
+        "total": "182",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "86",
+            "amount": "172"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PNG",
+    "seconds": 0.36453249999613035,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV337",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "174",
+        "tax": "10",
+        "total": "184",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV337",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "174",
+        "tax": "10",
+        "total": "184",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "87",
+            "amount": "174"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "JPEG",
+    "seconds": 0.24074562500754837,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV338",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "176",
+        "tax": "10",
+        "total": "186",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV338",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "176",
+        "tax": "10",
+        "total": "186",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "88",
+            "amount": "176"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "TIFF",
+    "seconds": 0.2450198750011623,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV339",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "178",
+        "tax": "10",
+        "total": "188",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV339",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "178",
+        "tax": "10",
+        "total": "188",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "89",
+            "amount": "178"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PDF",
+    "seconds": 0.18549908300337847,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "XLSX",
+    "seconds": 0.06613474999903701,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "CSV",
+    "seconds": 0.009125333002884872,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV342",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "184",
+        "tax": "10",
+        "total": "194",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV342",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Cedar",
+        "customer_name": "Lake",
+        "subtotal": "184",
+        "tax": "10",
+        "total": "194",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "92",
+            "amount": "184"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PNG",
+    "seconds": 0.24049254099372774,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV343",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "186",
+        "tax": "10",
+        "total": "196",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV343",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Summit",
+        "customer_name": "Lake",
+        "subtotal": "186",
+        "tax": "10",
+        "total": "196",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "93",
+            "amount": "186"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "JPEG",
+    "seconds": 0.23940812499495223,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV344",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "188",
+        "tax": "10",
+        "total": "198",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV344",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Maple",
+        "customer_name": "Lake",
+        "subtotal": "188",
+        "tax": "10",
+        "total": "198",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "94",
+            "amount": "188"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "TIFF",
+    "seconds": 0.36775950000446755,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV345",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "190",
+        "tax": "10",
+        "total": "200",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV345",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "190",
+        "tax": "10",
+        "total": "200",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "95",
+            "amount": "190"
+          }
+        ]
+      }
+    ],
+    "correct": 8
+  },
+  {
+    "format": "PDF",
+    "seconds": 0.18380895799782593,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  },
+  {
+    "format": "XLSX",
+    "seconds": 0.0669794580026064,
+    "status": "completed",
+    "expected": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD"
+      }
+    ],
+    "actual": [
+      {
+        "invoice_number": "INV00000",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      },
+      {
+        "invoice_number": "INV00001",
+        "invoice_date": "2026-04-05",
+        "supplier_name": "Orbit",
+        "customer_name": "Lake",
+        "subtotal": "100",
+        "tax": "10",
+        "total": "110",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cable",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ]
+      }
+    ],
+    "correct": 16
+  }
+]

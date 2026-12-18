@@ -1,0 +1,22 @@
+/Users/afsarulislam/Desktop/my_codex_project/.localenv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_auth (test_system.Tests.test_auth) ... ok
+test_cross_format (test_system.Tests.test_cross_format) ... ok
+test_dashboard (test_system.Tests.test_dashboard) ... ok
+test_flow (test_system.Tests.test_flow) ... WARNING:root:Failed document 2e94778d3e7a4a258eecb4d6260d0d3c (UnidentifiedImageError)
+WARNING:root:Failed document 2e94778d3e7a4a258eecb4d6260d0d3c (UnidentifiedImageError)
+ok
+test_jpeg (test_system.Tests.test_jpeg) ... ok
+test_model_evidence (test_system.Tests.test_model_evidence) ... ok
+test_multiple_sheets (test_system.Tests.test_multiple_sheets) ... skipped 'openpyxl unavailable'
+test_ocr (test_system.Tests.test_ocr) ... ok
+test_pdf (test_system.Tests.test_pdf) ... ok
+test_pdf_excel (test_system.Tests.test_pdf_excel) ... ok
+test_rules (test_system.Tests.test_rules) ... ok
+test_semantic (test_system.Tests.test_semantic) ... ok
+test_xls (test_system.Tests.test_xls) ... skipped 'xlwt and xlrd unavailable'
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.337s
+
+OK (skipped=2)

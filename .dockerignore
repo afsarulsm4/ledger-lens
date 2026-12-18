@@ -1,0 +1,14 @@
+*
+!Dockerfile
+!frontend/
+!frontend/*
+frontend/node_modules
+frontend/dist
+!app.py
+!pipeline.py
+!schema.sql
+!prompt.txt
+!requirements.txt
+!local.txt
+!semantic.py
+!excel.py

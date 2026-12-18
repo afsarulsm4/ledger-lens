@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledger Lens | API walkthrough</title>
+<style>body{margin:5vw auto;max-width:900px;padding:20px;background:#f3f5f6;font:16px system-ui;color:#143544}pre{background:#092c35;color:#e7fffa;border-radius:14px;padding:28px;white-space:pre-wrap;min-height:360px;font:16px/1.45 monospace}pre:first-line{color:#6fecd3;font-weight:bold}button{border:0;padding:10px;background:#09695f;color:white;border-radius:8px}input{width:75%;accent-color:#09695f}</style>
+<h1>Ledger Lens</h1><p>Recorded API walkthrough · Synthetic invoices · In-process FastAPI</p><pre hidden data-time="0.0">Ledger Lens   /   01    Upload
+
+POST /api/v1/batches
+Two invoices in a PDF, two Excel sheets and a CSV containing a discrepancy.
+</pre><pre hidden data-time="3.249">Ledger Lens   /   02    Processing status
+
+April.pdf    completed    2 units
+ledger.xlsx    completed    2 units
+correction.csv    completed    1 units
+broken.jpg    failed    0 units
+</pre><pre hidden data-time="6.263">Ledger Lens   /   03    PDF against Excel
+
+[&#x27;orbit&#x27;, &#x27;inv00000&#x27;]    matched
+[&#x27;orbit&#x27;, &#x27;inv00001&#x27;]    matched
+</pre><pre hidden data-time="9.278">Ledger Lens   /   04    Inspect evidence
+
+invoice_number: INV00000
+invoice_date: 2026-04-05
+supplier_name: Orbit
+customer_name: Lake
+subtotal: 100
+tax: 10
+total: 120
+currency: USD
+description: Cable
+quantity: 2
+unit_price: 50
+amount: 100
+
+Total expected 110, found 120
+Possible duplicate or supporting record
+</pre><pre hidden data-time="12.291">Ledger Lens   /   05    Correct and revalidate
+
+Verified against PDF and workbook
+{&#x27;revision&#x27;: 2}
+Possible duplicate or supporting record
+</pre><pre hidden data-time="15.304">Ledger Lens   /   06    Search for INV00000
+
+correction.csv
+ledger.xlsx
+April.pdf
+</pre><pre hidden data-time="18.375">Ledger Lens   /   07    Retry corrupted input
+
+Retry HTTP 202
+Final status failed
+Upload a readable replacement to continue.
+</pre><pre hidden data-time="21.377767416997813">
+End of demo
+</pre>
+<button>Pause</button> <input type="range" aria-label="Playback position" min="0" step="0.01" value="0">
+<script>
+const frames=[...document.querySelectorAll('pre')],bar=document.querySelector('input'),button=document.querySelector('button')
+let playing=true,last=performance.now()
+bar.max=Number(frames.at(-1).dataset.time)+1
+function render(){const current=frames.filter(el=>+el.dataset.time<=+bar.value).at(-1)||frames[0]
+frames.forEach(el=>el.hidden=el!==current)
+if(+bar.value>=+bar.max)playing=false
+button.textContent=playing?'Pause':+bar.value>=+bar.max?'Replay':'Play'}
+button.onclick=()=>{if(+bar.value>=+bar.max)bar.value=0;playing=!playing;render()}
+bar.oninput=render
+setInterval(()=>{let now=performance.now();if(playing)bar.value=+bar.value+(now-last)/1000;last=now;render()},50)
+render()
+</script></html>

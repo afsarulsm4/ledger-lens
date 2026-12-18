@@ -1,0 +1,9 @@
+{"version": 2, "width": 100, "height": 30, "timestamp": 1797595103, "title": "Ledger Lens \u2022 API walkthrough"}
+[0.0, "o", "\u001b[2J\u001b[H\u001b[1;36mLedger Lens   /   01    Upload\u001b[0m\r\n\r\nPOST /api/v1/batches\r\nTwo invoices in a PDF, two Excel sheets and a CSV containing a discrepancy.\r\n"]
+[3.249, "o", "\u001b[2J\u001b[H\u001b[1;36mLedger Lens   /   02    Processing status\u001b[0m\r\n\r\nApril.pdf    completed    2 units\r\nledger.xlsx    completed    2 units\r\ncorrection.csv    completed    1 units\r\nbroken.jpg    failed    0 units\r\n"]
+[6.263, "o", "\u001b[2J\u001b[H\u001b[1;36mLedger Lens   /   03    PDF against Excel\u001b[0m\r\n\r\n['orbit', 'inv00000']    matched\r\n['orbit', 'inv00001']    matched\r\n"]
+[9.278, "o", "\u001b[2J\u001b[H\u001b[1;36mLedger Lens   /   04    Inspect evidence\u001b[0m\r\n\r\ninvoice_number: INV00000\r\ninvoice_date: 2026-04-05\r\nsupplier_name: Orbit\r\ncustomer_name: Lake\r\nsubtotal: 100\r\ntax: 10\r\ntotal: 120\r\ncurrency: USD\r\ndescription: Cable\r\nquantity: 2\r\nunit_price: 50\r\namount: 100\r\n\r\nTotal expected 110, found 120\r\nPossible duplicate or supporting record\r\n"]
+[12.291, "o", "\u001b[2J\u001b[H\u001b[1;36mLedger Lens   /   05    Correct and revalidate\u001b[0m\r\n\r\nVerified against PDF and workbook\r\n{'revision': 2}\r\nPossible duplicate or supporting record\r\n"]
+[15.304, "o", "\u001b[2J\u001b[H\u001b[1;36mLedger Lens   /   06    Search for INV00000\u001b[0m\r\n\r\ncorrection.csv\r\nledger.xlsx\r\nApril.pdf\r\n"]
+[18.375, "o", "\u001b[2J\u001b[H\u001b[1;36mLedger Lens   /   07    Retry corrupted input\u001b[0m\r\n\r\nRetry HTTP 202\r\nFinal status failed\r\nUpload a readable replacement to continue.\r\n"]
+[21.377767416997813, "o", "\r\nEnd of demo\r\n"]

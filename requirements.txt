@@ -1,0 +1,7 @@
+-r local.txt
+pymupdf
+xlrd
+openpyxl
+celery[redis]
+psycopg[binary]
+sentence-transformers

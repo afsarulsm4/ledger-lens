@@ -1,0 +1,42 @@
+x-common: &common
+  build: .
+  environment:
+    APP_TOKEN: ${APP_TOKEN:?Set APP_TOKEN}
+    DATABASE_URL: postgresql://ledger:${DB_PASSWORD:?Set DB_PASSWORD}@db/ledger
+    REDIS_URL: redis://redis:6379/0
+    LLM_URL: ${LLM_URL:-}
+    LLM_MODEL: ${LLM_MODEL:-}
+    LLM_KEY: ${LLM_KEY:-}
+    EMBED_MODEL: ${EMBED_MODEL:-}
+  volumes:
+    - files:/srv/data
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_started
+services:
+  api:
+    <<: *common
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *common
+    command: celery -A app:celery worker --concurrency=2
+  redis:
+    image: redis:7-alpine
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ledger
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ledger"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  files:
+  db:
