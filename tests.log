@@ -6,8 +6,8 @@ test_cross_format (test_system.Tests.test_cross_format) ... <frozen importlib._b
 <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
 ok
 test_dashboard (test_system.Tests.test_dashboard) ... ok
-test_flow (test_system.Tests.test_flow) ... WARNING:root:Failed document d333bc948cdf4eab9895397b97c4e169 (UnidentifiedImageError)
-WARNING:root:Failed document d333bc948cdf4eab9895397b97c4e169 (UnidentifiedImageError)
+test_flow (test_system.Tests.test_flow) ... WARNING:root:Failed document 2adf2f2675514950af9d8679aef321b7 (UnidentifiedImageError)
+WARNING:root:Failed document 2adf2f2675514950af9d8679aef321b7 (UnidentifiedImageError)
 ok
 test_generative_failure_requires_review (test_system.Tests.test_generative_failure_requires_review) ... ok
 test_health (test_system.Tests.test_health) ... ok
@@ -19,16 +19,20 @@ test_multiple_sheets (test_system.Tests.test_multiple_sheets) ... ok
 test_ocr (test_system.Tests.test_ocr) ... ok
 test_ocr_ambiguity (test_system.Tests.test_ocr_ambiguity) ... ok
 test_ocr_review_gate (test_system.Tests.test_ocr_review_gate) ... ok
+test_ocr_scaling_preserves_small_type (test_system.Tests.test_ocr_scaling_preserves_small_type) ... ok
 test_pdf (test_system.Tests.test_pdf) ... ok
 test_pdf_excel (test_system.Tests.test_pdf_excel) ... ok
 test_probe_with_local_transport (test_system.Tests.test_probe_with_local_transport) ... ok
 test_rules (test_system.Tests.test_rules) ... ok
 test_semantic (test_system.Tests.test_semantic) ... ok
 test_unsupported_model_outputs (test_system.Tests.test_unsupported_model_outputs) ... ok
+test_unsupported_repeated_subtotal (test_system.Tests.test_unsupported_repeated_subtotal) ... ok
 test_xls (test_system.Tests.test_xls) ... ok
+test_zero_padded_scan (test_system.Tests.test_zero_padded_scan) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 3.901s
+Ran 24 tests in 4.843s
 
 OK
-Application probe passed for 7324134979554917b4fdc48fd724dfc0
+Application probe passed for 804a0c4fa16542c2a7ddb84b72cec452
+OCR worker probe passed

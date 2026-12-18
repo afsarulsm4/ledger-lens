@@ -41,7 +41,7 @@ The Apple path processes up to 6,000 characters per page and uses schema-constra
 
 ## Docker deployment
 
-Install and start a Docker engine with Compose v2 supporting --wait. Finish local Python setup for the smoke test. From the repository root run `bash deploy.sh`. The script checks engine availability, stores generated demo credentials in a private ignored data/deployment.env file, validates Compose, builds the API and worker, waits for readiness and uploads a synthetic CSV. It checks authentication, worker completion, extracted fields, source text and search. A successful probe leaves the stack running. Set APP_PORT if port 8000 is occupied.
+Install and start a Docker engine with Compose v2 supporting --wait. Finish local Python setup for the smoke test. From the repository root run `bash deploy.sh`. The script checks engine availability, stores generated demo credentials in a private ignored data/deployment.env file, validates Compose, builds one shared API and worker image and waits for API, Celery, PostgreSQL and Redis health checks. It checks authentication, CSV parsing, PNG OCR, extracted fields, source text and search. It also queries PostgreSQL for the two probe jobs. A successful probe leaves the stack running. Set APP_PORT if port 8000 is occupied.
 
 Use the token in data/deployment.env unless APP_TOKEN was provided by the calling shell. Preserve DB_PASSWORD for the life of the database volume. Use the same credentials for subsequent Compose operations. If using the generated defaults, run `docker compose --env-file data/deployment.env down` to stop services without deleting their volumes. The Linux containers use PostgreSQL, Redis and Celery. They cannot use Apple system models. Configure an approved HTTP provider and EMBED_MODEL separately. Docker is optional for the local demo.
 
@@ -60,6 +60,7 @@ python live_ai.py
 python evaluate.py
 python stress.py
 python scanned_stress.py
+python ocr_variants.py  # macOS system fonts
 python walkthrough.py
 python replay.py
 ```

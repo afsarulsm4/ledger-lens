@@ -1,0 +1,13 @@
+PDF bytes 48766285
+0 pages processed
+101 pages processed
+200 pages processed
+302 pages processed
+401 pages processed
+501 pages processed
+601 pages processed
+701 pages processed
+800 pages processed
+900 pages processed
+1000 pages processed
+Processed 1,000 image-only pages in 216.266 seconds. Extracted 1000 records. Exact ID and page matches 977/1000.

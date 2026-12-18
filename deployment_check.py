@@ -25,6 +25,23 @@ def verify(client):
     found=client.get(url+'/search',params={'query':'DEPLOY42'},headers=headers).raise_for_status().json()
     assert any(r['id']==doc for r in found)
     print('Application probe passed for',doc)
+    from PIL import Image,ImageDraw,ImageFont
+    import io
+    im=Image.new('RGB',(1200,400),'white')
+    ImageDraw.Draw(im).multiline_text((50,40),'Invoice Number: AB423\nSupplier: Cedar\nTotal: 125.00\nCurrency: USD',font=ImageFont.load_default(size=42),fill='black',spacing=20)
+    raw=io.BytesIO()
+    im.save(raw,'PNG')
+    uploaded=client.post(url+'/batches',headers=headers,files={'files':('probe.png',raw.getvalue())}).raise_for_status().json()
+    path=url+'/documents/'+uploaded['documents'][0]
+    for _ in range(120):
+        status=client.get(path+'/status',headers=headers).raise_for_status().json()
+        if status['status']=='completed': break
+        if status['status']=='failed': raise RuntimeError(status['error'])
+        time.sleep(.5)
+    else: raise TimeoutError('OCR probe timed out')
+    result=client.get(path+'/results',headers=headers).raise_for_status().json()[0]['payload']
+    assert result['total']=='125.00',result
+    print('OCR worker probe passed')
 
 if __name__=='__main__':
     with httpx.Client(base_url='http://127.0.0.1:'+os.getenv('APP_PORT','8000'),timeout=15) as client:

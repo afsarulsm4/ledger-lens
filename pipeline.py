@@ -41,6 +41,15 @@ def ocr(im):
     im=ImageOps.autocontrast(ImageOps.exif_transpose(im).convert('L'))
     if im.width<1000:
         im=im.resize((im.width*2,im.height*2))
+    else:
+        # Estimate printed line height from the horizontal ink projection.
+        # Avoid reducing resolution for small type or dense pages without gaps.
+        import statistics
+        ink=im.point([255 if i<145 else 0 for i in range(256)])
+        rows=ink.getprojection()[1]
+        heights=[len(run) for run in bytes(rows).split(b'\x00') if len(run)>=6]
+        if len(heights)>=3 and 28<=statistics.median(heights)<=55:
+            im=im.resize((round(im.width*.9),round(im.height*.9)),Image.Resampling.BICUBIC)
     buf=io.BytesIO()
     im.save(buf,'PNG')
     return OCRText(subprocess.run(['tesseract','stdin','stdout','--psm','6'],input=buf.getvalue(),
@@ -132,6 +141,10 @@ def parse(s,row=None,*,warnings=None):
     result=Invoice(**data)
     try:
         enrich(result,s,row)
+        # One occurrence of the amount cannot prove two separate financial fields.
+        if (not data.get('subtotal') and result.subtotal and result.subtotal==result.total
+                and s.count(result.total)==1 and not re.search(r'(?i)\bsub[ -]?total\b',s)):
+            result.subtotal=None
     except (subprocess.SubprocessError, OSError, httpx.HTTPError, ValueError, IndexError, KeyError, TypeError) as exc:
         if warnings is None: raise
         warnings.append('Generative extraction unavailable ('+type(exc).__name__+'). Review rule-based values.')

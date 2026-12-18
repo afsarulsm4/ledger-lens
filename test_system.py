@@ -200,3 +200,35 @@ class Tests(unittest.TestCase):
             row['confirm_invoice_number']=True
             self.assertEqual(api.patch(base+'/invoices/'+row['id'],json=row).status_code,200)
         self.assertEqual(api.get(url).json()[0]['status'],'matched')
+    def test_zero_padded_scan(self):
+        from pipeline import ocr
+        with Image.open(io.BytesIO(image(sample.replace('INV123','INV00001'),'JPEG'))) as scan:
+            result=parse(ocr(scan))
+        self.assertEqual(result['invoice_number'],'INV00001')
+        self.assertEqual(result['total'],'110')
+
+    def test_ocr_scaling_preserves_small_type(self):
+        from unittest.mock import patch
+        from pipeline import ocr
+        observed=[]
+        def read_input(*args,**kwargs):
+            with Image.open(io.BytesIO(kwargs['input'])) as frame:
+                observed.append(frame.size)
+            from subprocess import CompletedProcess
+            return CompletedProcess([],0,stdout=b'Example')
+        with patch('pipeline.subprocess.run',side_effect=read_input):
+            for height in (12,32):
+                im=Image.new('L',(1200,500),255)
+                for y in range(20,400,80):
+                    ImageDraw.Draw(im).rectangle((10,y,200,y+height-1),fill=0)
+                ocr(im)
+        self.assertEqual(observed,[(1200,500),(1080,450)])
+    def test_unsupported_repeated_subtotal(self):
+        from unittest.mock import patch
+        import subprocess
+        raw='{"invoice_number":"AB423","subtotal":"125.00","total":"125.00"}'
+        with patch.dict(os.environ,APPLE_LLM='1'),patch('pipeline.subprocess.run',return_value=subprocess.CompletedProcess([],0,stdout=raw)):
+            d=parse('Invoice reference AB423. Balance payable USD 125.00')
+            self.assertIsNone(d['subtotal'])
+            self.assertEqual(d['total'],'125.00')
+            self.assertEqual(parse('Subtotal: 125.00\nTotal: 125.00')['subtotal'],'125.00')

@@ -1,0 +1,242 @@
+[
+  {
+    "font": "Arial",
+    "expected": "BILL00732",
+    "original": "BILLO0732",
+    "revised": "BILLO0732"
+  },
+  {
+    "font": "Arial",
+    "expected": "A00432",
+    "original": "A00432",
+    "revised": "A00432"
+  },
+  {
+    "font": "Arial",
+    "expected": "MK42731",
+    "original": "MK42731",
+    "revised": "MK42731"
+  },
+  {
+    "font": "Arial",
+    "expected": "Q2088",
+    "original": "Q2088",
+    "revised": "Q2088"
+  },
+  {
+    "font": "Arial",
+    "expected": "PO90210",
+    "original": "PO90210",
+    "revised": "PO90210"
+  },
+  {
+    "font": "Arial",
+    "expected": "ROO51",
+    "original": "ROO51",
+    "revised": "ROO51"
+  },
+  {
+    "font": "Arial",
+    "expected": "ABC0654",
+    "original": "ABC0654",
+    "revised": "ABC0654"
+  },
+  {
+    "font": "Arial",
+    "expected": "INV00903",
+    "original": "INVO0903",
+    "revised": "INV00903"
+  },
+  {
+    "font": "Verdana",
+    "expected": "BILL00732",
+    "original": "BILLO0732",
+    "revised": "BILLO0732"
+  },
+  {
+    "font": "Verdana",
+    "expected": "A00432",
+    "original": "A00432",
+    "revised": "A00432"
+  },
+  {
+    "font": "Verdana",
+    "expected": "MK42731",
+    "original": "MK42731",
+    "revised": "MK42731"
+  },
+  {
+    "font": "Verdana",
+    "expected": "Q2088",
+    "original": "Q2088",
+    "revised": "Q2088"
+  },
+  {
+    "font": "Verdana",
+    "expected": "PO90210",
+    "original": "PO90210",
+    "revised": "PO90210"
+  },
+  {
+    "font": "Verdana",
+    "expected": "ROO51",
+    "original": "ROO51",
+    "revised": "ROO51"
+  },
+  {
+    "font": "Verdana",
+    "expected": "ABC0654",
+    "original": "ABC0654",
+    "revised": "ABC0654"
+  },
+  {
+    "font": "Verdana",
+    "expected": "INV00903",
+    "original": "INVO0903",
+    "revised": "INVO0903"
+  },
+  {
+    "font": "Courier New",
+    "expected": "BILL00732",
+    "original": "BILLO0732",
+    "revised": "BILLO0732"
+  },
+  {
+    "font": "Courier New",
+    "expected": "A00432",
+    "original": "A00432",
+    "revised": "A00432"
+  },
+  {
+    "font": "Courier New",
+    "expected": "MK42731",
+    "original": "MK42731",
+    "revised": "MK42731"
+  },
+  {
+    "font": "Courier New",
+    "expected": "Q2088",
+    "original": "02088",
+    "revised": "02088"
+  },
+  {
+    "font": "Courier New",
+    "expected": "PO90210",
+    "original": "PO90210",
+    "revised": "PO90210"
+  },
+  {
+    "font": "Courier New",
+    "expected": "ROO51",
+    "original": "ROO51",
+    "revised": "ROO51"
+  },
+  {
+    "font": "Courier New",
+    "expected": "ABC0654",
+    "original": "ABC0654",
+    "revised": "ABC0654"
+  },
+  {
+    "font": "Courier New",
+    "expected": "INV00903",
+    "original": "INV00903",
+    "revised": "INV00903"
+  },
+  {
+    "font": "Times New Roman",
+    "expected": "BILL00732",
+    "original": "BILL00732",
+    "revised": "BILL00732"
+  },
+  {
+    "font": "Times New Roman",
+    "expected": "A00432",
+    "original": "A00432",
+    "revised": "A00432"
+  },
+  {
+    "font": "Times New Roman",
+    "expected": "MK42731",
+    "original": "MK42731",
+    "revised": "MK42731"
+  },
+  {
+    "font": "Times New Roman",
+    "expected": "Q2088",
+    "original": "Q2088",
+    "revised": "Q2088"
+  },
+  {
+    "font": "Times New Roman",
+    "expected": "PO90210",
+    "original": "PO90210",
+    "revised": "PO90210"
+  },
+  {
+    "font": "Times New Roman",
+    "expected": "ROO51",
+    "original": "ROOS1",
+    "revised": "ROOS1"
+  },
+  {
+    "font": "Times New Roman",
+    "expected": "ABC0654",
+    "original": "ABC0654",
+    "revised": "ABC0654"
+  },
+  {
+    "font": "Times New Roman",
+    "expected": "INV00903",
+    "original": "INV00903",
+    "revised": "INV00903"
+  },
+  {
+    "font": "Trebuchet MS",
+    "expected": "BILL00732",
+    "original": "BILLO0732",
+    "revised": "BILLO0732"
+  },
+  {
+    "font": "Trebuchet MS",
+    "expected": "A00432",
+    "original": "A00432",
+    "revised": "A00432"
+  },
+  {
+    "font": "Trebuchet MS",
+    "expected": "MK42731",
+    "original": "MK42731",
+    "revised": "MK42731"
+  },
+  {
+    "font": "Trebuchet MS",
+    "expected": "Q2088",
+    "original": "Q2088",
+    "revised": "Q2088"
+  },
+  {
+    "font": "Trebuchet MS",
+    "expected": "PO90210",
+    "original": "PO90210",
+    "revised": "PO90210"
+  },
+  {
+    "font": "Trebuchet MS",
+    "expected": "ROO51",
+    "original": "ROO51",
+    "revised": "ROO51"
+  },
+  {
+    "font": "Trebuchet MS",
+    "expected": "ABC0654",
+    "original": "ABC0654",
+    "revised": "ABC0654"
+  },
+  {
+    "font": "Trebuchet MS",
+    "expected": "INV00903",
+    "original": "INVO0903",
+    "revised": "INV00903"
+  }
+]
