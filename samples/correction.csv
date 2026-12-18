@@ -1,0 +1,2 @@
+invoice_number,invoice_date,supplier_name,customer_name,subtotal,tax,total,currency,description,quantity,unit_price,amount
+INV00000,2026-04-05,Orbit,Lake,100,10,120,USD,Cable,2,50,100

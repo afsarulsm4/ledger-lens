@@ -4,6 +4,24 @@ An invoice review application for PDFs, images, Excel workbooks and CSV files. U
 
 [Submission index](SUBMISSION.md) · [Architecture](ARCHITECTURE.md) · [Database schema](schema.sql) · [Evaluation](EVALUATION.md) · [Browser recording](walkthrough.webm) · [API replay](walkthrough.html)
 
+## Docker quick start
+
+The [host deployment check](evidence/docker.txt) passed with Docker Engine 29.10.2 and Compose 5.8.1. If the stack is already running, open [Ledger Lens](http://127.0.0.1:8000) and proceed to the [reviewer walkthrough](README.md#reviewer-walkthrough). No rebuild is required to review a running instance.
+
+For a fresh checkout, use Bash, Docker with Compose and BuildKit, OpenSSL, Python 3.11 and uv. Run these commands from the repository root. Python on the host runs the deployment checks. Docker builds the React bundle and installs the server, worker and OCR tools.
+
+```sh
+uv venv --python 3.11 .localenv
+uv pip install --python .localenv/bin/python -r local.txt
+bash deploy.sh
+```
+
+The first build downloads large model dependencies. The build cache retains completed downloads. The script creates private credentials under `data/deployment.env`, checks all four services and submits synthetic CSV and PNG files. A successful run ends with `Deployment checks passed` and leaves the application running.
+
+Open [the dashboard](http://127.0.0.1:8000) and enter the APP_TOKEN value from the private file. If you exported APP_TOKEN before deployment, use that value instead. Keep credentials out of screenshots and submissions. Set APP_PORT before deployment if port 8000 is occupied. The [interactive API reference](http://127.0.0.1:8000/docs) accepts an Authorization header containing `Bearer`, a space and the token.
+
+For an existing stack using the generated defaults, inspect status with `docker compose --env-file data/deployment.env ps`. Preserve DB_PASSWORD for the lifetime of the database volume. The containers use PostgreSQL, Redis and Celery. Keyword search and OCR work by default. Set EMBED_MODEL to a model available inside the containers for semantic search. Apple system models require local macOS execution. No remote generative provider is enabled by default.
+
 ## Local setup
 
 Use Python 3.11, uv, Node.js 22 or newer with npm, and Tesseract with English data on PATH. Run commands in the repository root. The prebuilt local Python environment is ignored by Git.
@@ -11,7 +29,7 @@ Use Python 3.11, uv, Node.js 22 or newer with npm, and Tesseract with English da
 ```sh
 uv venv --python 3.11 .localenv
 source .localenv/bin/activate
-uv pip install -r local-requirements.txt -r requirements-test.txt
+uv pip install --python .localenv/bin/python -r local-requirements.txt -r requirements-test.txt
 python -m playwright install chromium
 (cd frontend && npm ci && npm run build)
 ```
@@ -39,19 +57,19 @@ Run `python live_ai.py` on the Mac before enabling APPLE_LLM=1. It sends one syn
 
 The Apple path processes up to 6,000 characters per page and uses schema-constrained header extraction. Unknown fields remain empty. Model values are accepted only if present in source text. Evidence checks cannot establish that an amount belongs to a particular field. Review uncertain results. The normal worker flags generation failures and retains rule-based extraction. No remote AI service is enabled by default.
 
-## Docker deployment
-
-Install and start a Docker engine with Compose v2 supporting --wait. Finish local Python setup for the smoke test. From the repository root run `bash deploy.sh`. The script checks engine availability, stores generated demo credentials in a private ignored data/deployment.env file, validates Compose, builds one shared API and worker image and waits for API, Celery, PostgreSQL and Redis health checks. It checks authentication, CSV parsing, PNG OCR, extracted fields, source text and search. It also queries PostgreSQL for the two probe jobs. A successful probe leaves the stack running. Set APP_PORT if port 8000 is occupied.
-
-Use the token in data/deployment.env unless APP_TOKEN was provided by the calling shell. Preserve DB_PASSWORD for the life of the database volume. Use the same credentials for subsequent Compose operations. If using the generated defaults, run `docker compose --env-file data/deployment.env down` to stop services without deleting their volumes. The Linux containers use PostgreSQL, Redis and Celery. They cannot use Apple system models. Configure an approved HTTP provider and EMBED_MODEL separately. Docker is optional for the local demo.
-
 ## Reviewer walkthrough
 
-1. Upload several files. Watch each file's progress and open a completed document. Choose a source number to see page or row text.
-2. Select two files to match supplier and invoice number. Look for unmatched entries, missing values or conflicting totals.
-3. Enter corrected values with a reason and save. Compare again and search for the invoice. Retry transient failures. Replace permanently corrupt originals with readable files.
+1. Upload [invoices.pdf](samples/invoices.pdf), [ledger.xlsx](samples/ledger.xlsx) and [correction.csv](samples/correction.csv) together. These are synthetic Orbit invoices. Wait for all three files to complete.
+2. Select the PDF and workbook, then choose **Compare selected**. Both invoice IDs should match.
+3. Compare the workbook with the CSV. INV00000 has a total of 110 in the workbook and 120 in the CSV. INV00001 appears only in the workbook.
+4. Open the CSV and inspect **Source 1**. Its subtotal of 100 plus tax of 10 supports a total of 110. Change the total to 110, enter a reason and choose **Save correction**.
+5. Compare the same pair again. INV00000 should now match. INV00001 remains unmatched. A duplicate warning can remain because the same invoice appears in more than one file.
+6. Search for INV00000 in keyword mode. Review the three source documents. Use the [API replay](walkthrough.html) to see how an unreadable file behaves on retry.
 
 ## Verification
+
+Use the local setup above for development checks. The semantic test requires an available encoder. The live model probe needs an enabled Apple model or configured HTTP provider. Run `python check_submission.py` to verify the packaged evidence without regenerating it. The commands below can replace recordings and evaluation outputs, so use a separate checkout to reproduce them.
+
 
 ```sh
 python -m unittest -v
@@ -69,6 +87,6 @@ The browser test uses real Playwright Chromium and the compiled bundle, routing 
 
 ## Limits and AI disclosure
 
-The demo lacks tenant isolation, individual reviewer identities, upload process isolation and durable recovery of interrupted jobs. Search scans records. Evidence is per source unit. Heuristics can misgroup complex tables or repeated invoice IDs. Excel formulas use cached values. The local measurements do not establish real-world accuracy or production throughput. See SECURITY.md before using real data.
+The demo lacks tenant isolation, individual reviewer identities, upload process isolation and durable recovery of interrupted jobs. Search scans records. Evidence is per source unit. Heuristics can misgroup complex tables or repeated invoice IDs. Excel formulas use cached values. The local measurements do not establish real-world accuracy or production throughput. See [security notes](SECURITY.md) before using real data.
 
 Codex assisted with planning, implementation, testing, debugging, dependency remediation and documentation. The HTTP prompt is in prompt.txt with Invoice.model_json_schema() appended. The Apple prompt and schema are in extract.swift. Local label classification examples are in semantic.py. Human review and independent evaluation are pending.

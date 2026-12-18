@@ -4,7 +4,9 @@
 
 SCAN uses image-only PDFs. Tests cover header accuracy on generated examples, excluding generalization to new suppliers.
 
-Label embedding model apple-en . Tesseract OCR. No generative model. Repeated PDF and XLSX fixtures, synthetic images with varied labels and amounts. No production or unseen-template accuracy claim.
+The run used Tesseract and Apple English sentence embeddings for label matching. Generative inference was disabled. PDF and XLSX fixtures repeat. Image labels and amounts vary. These results measure synthetic regression performance.
+
+Header accuracy counts exact string matches across eight fields per expected invoice. Completion and failure rates use submitted files as the denominator. A file can complete with validation warnings. The p95 is the nearest-rank 95th percentile. Each format has eight observations, so its p95 is the slowest run. [Raw records](evaluation.json) include expected values, extracted JSON and elapsed seconds.
 
 | Format | Header matches | Completed | Failed | Median seconds | p95 seconds |
 |---|---|---|---|---|---|
@@ -19,6 +21,9 @@ Label embedding model apple-en . Tesseract OCR. No generative model. Repeated PD
 | Overall | 640/640 (100.0%) | 64/64 (100.0%) | 0/64 (0.0%) | 0.180 | 0.358 |
 
 Exact line items matched 80 of 80 expected, with 80 predicted. Precision 100.0%, recall 100.0%, F1 100.0%. The fixture has one Cable purchase of two units per invoice. Matches require the correct invoice ID, description, quantity, unit price and amount. Multiple-item generalization is unmeasured.
+
+## Digital PDF stress test
+
 Local digital PDF stress test passed. 1,000 pages, 1,000 unique IDs verified. Upload through completion took 1.699 seconds using PyMuPDF and SQLite. Synthetic text only, no OCR or LLM.
 
 ## OCR comparison on five fonts

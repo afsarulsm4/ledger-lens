@@ -1,0 +1,17 @@
+29.10.2
+Docker Compose version v5.8.1
+Container my_codex_project-api-1 Healthy
+Container my_codex_project-worker-1 Healthy
+Container my_codex_project-redis-1 Healthy
+Container my_codex_project-db-1 Healthy
+PONG
+/run/postgresql:5432 - accepting connections
+Application probe passed for 153a3167e1f14bd8ba184c0f7e1fc961
+OCR worker probe passed
+   name    |  status   | done
+-----------+-----------+------
+ probe.png | completed |    1
+ probe.csv | completed |    1
+(2 rows)
+
+Deployment checks passed
