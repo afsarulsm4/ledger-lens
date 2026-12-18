@@ -6,8 +6,8 @@ from test_system import app,csv,TestClient
 from fixtures import workbook
 
 with TestClient(app) as backend, sync_playwright() as p:
-    browser=p.chromium.launch()
-    context=browser.new_context(record_video_dir='data/videos',viewport={'width':1280,'height':850})
+    browser=p.chromium.launch(slow_mo=550)
+    context=browser.new_context(record_video_dir='data/videos',record_video_size={'width':1280,'height':850},viewport={'width':1280,'height':850})
     page=context.new_page()
     def handle(route):
         req=route.request

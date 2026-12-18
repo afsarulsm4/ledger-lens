@@ -1,74 +1,73 @@
 # Ledger Lens
 
-An implementation in progress for the seven document intelligence tasks. Use synthetic files locally. See [implemented architecture](ARCHITECTURE.md), [schema](schema.sql), [measured results](EVALUATION.md) and [recorded API walkthrough](walkthrough.html). Open the HTML recording locally. The original plan describes additional production targets.
+An invoice review application for PDFs, images, Excel workbooks and CSV files. Use synthetic documents on a trusted local machine. The demo uses one shared access token and one workspace.
 
-## Run the tested local backend
+[Submission index](SUBMISSION.md) · [Architecture](ARCHITECTURE.md) · [Database schema](schema.sql) · [Evaluation](EVALUATION.md) · [Browser recording](walkthrough.webm) · [API replay](walkthrough.html)
 
-On this Mac, open a terminal in the project folder. The Python 3.11 environment is already installed locally. For another machine install local.txt in a virtual environment, add Tesseract with English data to PATH and install PyMuPDF outside macOS. The macOS fallback uses PDFKit via osascript.
+## Local setup
+
+Use Python 3.11, uv, Node.js 22 or newer with npm, and Tesseract with English data on PATH. Run commands in the repository root. The prebuilt local Python environment is ignored by Git.
 
 ```sh
-# For a fresh clone, first run uv venv --python 3.11 .localenv
-# Then run uv pip install --python .localenv/bin/python -r local.txt
+uv venv --python 3.11 .localenv
 source .localenv/bin/activate
-# Optional on macOS with English embeddings installed
+uv pip install -r local-requirements.txt -r requirements-test.txt
+python -m playwright install chromium
+(cd frontend && npm ci && npm run build)
+```
+
+On recent macOS with Swift and the English sentence embedding installed, compile the local semantic encoder. The optional second command builds the Apple Foundation Models integration using the macOS 27 SDK. Skip the Apple commands on other platforms.
+
+```sh
 swiftc embed.swift -o .localenv/bin/embed
-export AI_LABELS=1
+swiftc extract.swift -o .localenv/bin/extract
+```
+
+For semantic search on other platforms, install sentence-transformers and set EMBED_MODEL to an accessible model directory or approved model identifier. The first use may download weights. Keyword search works independently. Enable AI_LABELS=1 only with a working encoder. The classifier maps unfamiliar labels to invoice fields and preserves literal source values.
+
+```sh
 export APP_TOKEN="$(openssl rand -hex 32)"
 printf '%s\n' "$APP_TOKEN"
 python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-Open http://127.0.0.1:8000/docs and use the Authorization header with Bearer followed by a space and the generated token. The React sign-in expects only the token. Keep the token private. Data stays in data/ unless DATA_DIR is set. Use one server process in local mode.
+Open http://127.0.0.1:8000 and paste the token. For /docs, use the Authorization header with Bearer followed by a space and the token. Data persists under data/ unless DATA_DIR is set. Use one local server process. Rebuild frontend and restart the API after editing React source.
 
-## Full dependencies and dashboard
+## Generative extraction
 
-With package registry access, run the following before starting the server.
+Run `python live_ai.py` on the Mac before enabling APPLE_LLM=1. It sends one synthetic invoice to the Apple system model and checks the exact reference and total with no rule-based fallback. If LLM_URL is set, the probe uses the configured HTTP provider instead. Set LLM_URL to an approved chat completions endpoint, LLM_MODEL to the model identifier and LLM_KEY to the credential. Leave APPLE_LLM unset for HTTP mode. Never commit secrets. The HTTP path sends up to 24,000 characters per non-tabular unit outside the application.
 
-```sh
-uv pip install --python .localenv/bin/python -r requirements.txt
-(cd frontend && npm ci && npm run build)
-```
+The Apple path processes up to 6,000 characters per page and uses schema-constrained header extraction. Unknown fields remain empty. Model values are accepted only if present in source text. Evidence checks cannot establish that an amount belongs to a particular field. Review uncertain results. The normal worker flags generation failures and retains rule-based extraction. No remote AI service is enabled by default.
 
-Then open http://127.0.0.1:8000/ after restarting the server. For the PostgreSQL, Redis and Celery variant, install Docker Compose and run the following with APP_TOKEN still set. Keep DB_PASSWORD stable for the database volume.
+## Docker deployment
 
-```sh
-export DB_PASSWORD="$(openssl rand -hex 24)"
-docker compose up --build
-```
+Install and start a Docker engine with Compose v2 supporting --wait. Finish local Python setup for the smoke test. From the repository root run `bash deploy.sh`. The script checks engine availability, stores generated demo credentials in a private ignored data/deployment.env file, validates Compose, builds the API and worker, waits for readiness and uploads a synthetic CSV. It checks authentication, worker completion, extracted fields, source text and search. A successful probe leaves the stack running. Set APP_PORT if port 8000 is occupied.
 
-Set EMBED_MODEL to a locally accessible sentence-transformers model or a downloadable model ID for semantic search. The local Mac build automatically uses .localenv/bin/embed when present. Without either option use keyword mode and leave AI_LABELS unset. Set AI_LABELS=1 only with a working encoder. The classifier matches unknown labels to prototype sentences in semantic.py and copies literal values. Review all inferred fields. For optional Apple generative extraction compile swiftc extract.swift -o .localenv/bin/extract and set APPLE_LLM=1 only after testing the executable. That mode failed locally with ModelManagerError 1008. Set LLM_URL to an approved chat completions endpoint, LLM_MODEL to its model ID and LLM_KEY to its credential. This sends up to 24,000 characters per non-tabular unit to that endpoint. Leave unset for local rules only. No external AI provider was called during testing.
+Use the token in data/deployment.env unless APP_TOKEN was provided by the calling shell. Preserve DB_PASSWORD for the life of the database volume. Use the same credentials for subsequent Compose operations. If using the generated defaults, run `docker compose --env-file data/deployment.env down` to stop services without deleting their volumes. The Linux containers use PostgreSQL, Redis and Celery. They cannot use Apple system models. Configure an approved HTTP provider and EMBED_MODEL separately. Docker is optional for the local demo.
 
-## Walkthrough
+## Reviewer walkthrough
 
-1. Upload a PDF and a CSV with matching invoice identifiers. Use test_system.py for sample headers and labeled text. For plain text line items the supported pattern is Item followed by a colon, description, quantity, price and amount separated by vertical bars.
-2. Follow the unit count until completed. Open the document and select a source to inspect the extracted text. A completed job can still require review.
-3. Select two files and compare. The comparison endpoint uses supplier and invoice number, then compares remaining fields including ordered line items. Change an incorrect total, provide a correction reason and save. Compare again.
-4. Search for the invoice number. Upload a corrupt image to exercise the failure and retry controls. A corrupt original requires a new upload.
+1. Upload several files. Watch each file's progress and open a completed document. Choose a source number to see page or row text.
+2. Select two files to match supplier and invoice number. Look for unmatched entries, missing values or conflicting totals.
+3. Enter corrected values with a reason and save. Compare again and search for the invoice. Retry transient failures. Replace permanently corrupt originals with readable files.
 
 ## Verification
 
 ```sh
-# Build frontend first. Install optional test tools for XLS and Chromium
-uv pip install --python .localenv/bin/python -r requirements-test.txt
-python -m playwright install chromium
 python -m unittest -v
 python browser_test.py
-python walkthrough.py
-python replay.py
+python live_ai.py
 python evaluate.py
 python stress.py
+python scanned_stress.py
+python walkthrough.py
+python replay.py
 ```
 
-Tests use a temporary SQLite database and disable remote providers. The negative test intentionally logs two image failures. The evaluation overwrites evaluation.json with per-file evidence and prints a summary. See EVALUATION.md and tests.log for measured local results.
+The browser test uses real Playwright Chromium and the compiled bundle, routing requests directly to FastAPI TestClient. It records walkthrough.webm. This tests the UI through persistence, without TCP or Docker. The API replay records separate synthetic requests to walkthrough.cast and packages them as offline HTML. The unit suite and evaluations use temporary SQLite databases and disable external generation. Negative tests deliberately submit unreadable files. The scanned stress run takes several minutes. See tests.log and evaluation.json for evidence.
 
-## Current limits
+## Limits and AI disclosure
 
-- The local execution path uses SQLite and two threads. The React build, OOXML fallback, native English embeddings and label classifier were exercised. Docker, the legacy XLS parser, openpyxl, browser automation and generative inference remain unverified. The sandbox could not resolve npm or PyPI hosts. The two Excel libraries are included in requirements.txt.
-- Shared bearer access is for one trusted demo workspace. No per-user audit identity, approval workflow, tenant isolation, malware scanning, production secrets management or enforced retention. Keep private financial data out of this prototype.
-- Page grouping and label parsing are heuristic. Source references identify units, without field bounding boxes. Model substring checks cannot establish semantic correctness. Complex tables, discounts, spreadsheet formulas, ambiguous dates and repeated invoice IDs need further work.
-- Jobs store progress but retry starts over and crashes can strand jobs. Retrieval scans documents and computes embeddings on demand. Durable dispatch, checkpoint recovery, pgvector indexes, model retries and production load testing are outstanding.
-- The dashboard uses JavaScript JSX, exposes line items as JSON and shows up to 100 search results. Browser verification, held-out evaluation and scanned stress runs remain outstanding. The recording covers the API.
+The demo lacks tenant isolation, individual reviewer identities, upload process isolation and durable recovery of interrupted jobs. Search scans records. Evidence is per source unit. Heuristics can misgroup complex tables or repeated invoice IDs. Excel formulas use cached values. The local measurements do not establish real-world accuracy or production throughput. See SECURITY.md before using real data.
 
-## AI disclosure
-
-Codex assisted with planning, application code, tests, documentation and local verification. prompt.txt contains the HTTP extraction instructions. The runtime appends Invoice.model_json_schema(). The local generative prompt is in extract.swift and the embedding prototypes are in semantic.py. Development requests covered architecture, implementation, testing, security remediation and verification. Human review and independent evaluation are pending.
+Codex assisted with planning, implementation, testing, debugging, dependency remediation and documentation. The HTTP prompt is in prompt.txt with Invoice.model_json_schema() appended. The Apple prompt and schema are in extract.swift. Local label classification examples are in semantic.py. Human review and independent evaluation are pending.

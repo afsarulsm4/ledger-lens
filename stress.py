@@ -25,6 +25,8 @@ def digital(count):
     return bytes(data)
 
 if __name__=='__main__':
+    from importlib.util import find_spec
+    engine='PyMuPDF' if find_spec('pymupdf') else 'PDFKit'
     raw=digital(1000)
     start=time.perf_counter()
     doc=api.post(base+'/batches',files={'files':('large.pdf',raw)}).json()['documents'][0]
@@ -35,4 +37,4 @@ if __name__=='__main__':
     for n in (0,500):
         rows.extend(api.get(f'{base}/documents/{doc}/results?offset={n}&limit=500').json())
     assert len(rows)==1000 and {r['payload']['invoice_number'] for r in rows}=={f'INV{i:05d}' for i in range(1000)}
-    print(f'Local digital PDF stress test passed. 1,000 pages, 1,000 unique IDs verified. Upload through completion took {seconds:.3f} seconds using PDFKit and SQLite. Synthetic text only, no OCR or LLM.')
+    print(f'Local digital PDF stress test passed. 1,000 pages, 1,000 unique IDs verified. Upload through completion took {seconds:.3f} seconds using {engine} and SQLite. Synthetic text only, no OCR or LLM.')

@@ -139,3 +139,44 @@ class Tests(unittest.TestCase):
         doc=api.post(base+'/batches',files={'files':('legacy.xls',buf.getvalue())}).json()['documents'][0]
         self.assertEqual(wait(doc)['status'],'completed')
         self.assertEqual(api.get(f'{base}/documents/{doc}/results').json()[0]['payload']['total'],'110')
+    def test_health(self):
+        self.assertEqual(TestClient(app).get('/healthz').json(),{'status':'ready'})
+    def test_generative_failure_requires_review(self):
+        from unittest.mock import patch
+        from subprocess import CalledProcessError
+        with patch.dict(os.environ,APPLE_LLM='1'),patch('pipeline.subprocess.run',side_effect=CalledProcessError(1,'extract')):
+            warnings=[]
+            fields=parse(sample,warnings=warnings)
+            self.assertEqual(fields['total'],'110')
+            self.assertIn('Generative extraction unavailable',warnings[0])
+            with self.assertRaises(CalledProcessError): parse(sample)
+    def test_mixed_pdf(self):
+        from fixtures import scanned
+        from stress import digital
+        import pymupdf
+        with pymupdf.open(stream=digital(1),filetype='pdf') as pdf:
+            with pymupdf.open(stream=scanned(image(sample)),filetype='pdf') as scan:
+                pdf.insert_pdf(scan)
+            raw=pdf.tobytes()
+        doc=api.post(base+'/batches',files={'files':('mixed.pdf',raw)}).json()['documents'][0]
+        self.assertEqual(wait(doc)['done'],2)
+        results=api.get(f'{base}/documents/{doc}/results').json()
+        self.assertEqual({r['payload']['invoice_number'] for r in results},{'INV00000','INV123'})
+    def test_probe_with_local_transport(self):
+        from deployment_check import verify
+        with TestClient(app) as client: verify(client)
+    def test_multiple_items_and_decimal_totals(self):
+        multi=sample.replace('Cable | 2 | 50 | 100','Cable | 2 | 25.50 | 51.00\nItem: Adapter | 1 | 49 | 49')
+        invoice=parse(multi)
+        self.assertEqual(len(invoice['line_items']),2)
+        self.assertEqual(validate(invoice),[])
+        invoice['line_items'][0]['unit_price']='25.45'
+        self.assertTrue(any(e.startswith('Row 1') for e in validate(invoice)))
+    def test_unsupported_model_outputs(self):
+        from unittest.mock import patch,Mock
+        reply=Mock()
+        reply.raise_for_status.return_value.json.return_value={'choices':[{'message':{'content':'{"line_items":[{},{"description":"Fabricated"}],"customer_name":"Absent"}'}}]}
+        with patch.dict(os.environ,LLM_URL='http://localhost/mock',LLM_MODEL='mock'),patch('pipeline.httpx.post',return_value=reply):
+            result=parse('Orbit')
+            self.assertIsNone(result['customer_name'])
+            self.assertIsNone(result['line_items'])

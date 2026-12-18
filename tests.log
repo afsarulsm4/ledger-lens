@@ -1,22 +1,32 @@
 /Users/afsarulislam/Desktop/my_codex_project/.localenv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
 test_auth (test_system.Tests.test_auth) ... ok
-test_cross_format (test_system.Tests.test_cross_format) ... ok
-test_dashboard (test_system.Tests.test_dashboard) ... ok
-test_flow (test_system.Tests.test_flow) ... WARNING:root:Failed document 2e94778d3e7a4a258eecb4d6260d0d3c (UnidentifiedImageError)
-WARNING:root:Failed document 2e94778d3e7a4a258eecb4d6260d0d3c (UnidentifiedImageError)
+test_cross_format (test_system.Tests.test_cross_format) ... <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
 ok
+test_dashboard (test_system.Tests.test_dashboard) ... ok
+test_flow (test_system.Tests.test_flow) ... WARNING:root:Failed document 177b01414a0646759943b66a50f65e1c (UnidentifiedImageError)
+WARNING:root:Failed document 177b01414a0646759943b66a50f65e1c (UnidentifiedImageError)
+ok
+test_generative_failure_requires_review (test_system.Tests.test_generative_failure_requires_review) ... ok
+test_health (test_system.Tests.test_health) ... ok
 test_jpeg (test_system.Tests.test_jpeg) ... ok
+test_mixed_pdf (test_system.Tests.test_mixed_pdf) ... ok
 test_model_evidence (test_system.Tests.test_model_evidence) ... ok
-test_multiple_sheets (test_system.Tests.test_multiple_sheets) ... skipped 'openpyxl unavailable'
+test_multiple_items_and_decimal_totals (test_system.Tests.test_multiple_items_and_decimal_totals) ... ok
+test_multiple_sheets (test_system.Tests.test_multiple_sheets) ... ok
 test_ocr (test_system.Tests.test_ocr) ... ok
 test_pdf (test_system.Tests.test_pdf) ... ok
 test_pdf_excel (test_system.Tests.test_pdf_excel) ... ok
+test_probe_with_local_transport (test_system.Tests.test_probe_with_local_transport) ... ok
 test_rules (test_system.Tests.test_rules) ... ok
 test_semantic (test_system.Tests.test_semantic) ... ok
-test_xls (test_system.Tests.test_xls) ... skipped 'xlwt and xlrd unavailable'
+test_unsupported_model_outputs (test_system.Tests.test_unsupported_model_outputs) ... ok
+test_xls (test_system.Tests.test_xls) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 3.337s
+Ran 19 tests in 3.436s
 
-OK (skipped=2)
+OK
+Application probe passed for dba470a475a44c1aae0c6721c1a062ba

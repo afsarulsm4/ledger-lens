@@ -28,3 +28,21 @@ def workbook():
                 body+='</row>'
             z.writestr('xl/'+p,f'<worksheet xmlns="{main}"><sheetData>{body}</sheetData></worksheet>')
     return out.getvalue()
+
+def legacy(rows):
+    import xlwt
+    out=BytesIO()
+    book=xlwt.Workbook()
+    sheet=book.add_sheet('Invoices')
+    for i,row in enumerate(rows):
+        for j,v in enumerate(row):
+            sheet.write(i,j,v)
+    book.save(out)
+    return out.getvalue()
+
+def scanned(png):
+    import pymupdf
+    with pymupdf.open() as doc:
+        page=doc.new_page(width=450,height=252)
+        page.insert_image(page.rect,stream=png)
+        return doc.tobytes()

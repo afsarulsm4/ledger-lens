@@ -27,6 +27,7 @@ def db():
     finally: conn.close()
 
 with db() as q:
+    if pg: q('select pg_advisory_xact_lock(9483251)')
     for statement in Path('schema.sql').read_text().split(';'):
         if statement.strip(): q(statement)
 
@@ -55,7 +56,8 @@ def process(doc):
                     q('insert into sources values(?,?,?,?)',doc,n,location,'[No readable text]')
                     q('update documents set done=? where id=?',n,doc)
                 continue
-            data=parse(text,row)
+            warnings=[]
+            data=parse(text,row,warnings=warnings)
             identifier=data['invoice_number']
             group=(str(data['supplier_name']).casefold(),identifier) if identifier else ('unit',n)
             if not identifier and row is None and records and not data['supplier_name'] and data['line_items']:
@@ -63,6 +65,7 @@ def process(doc):
             if group in records:
                 old,refs,issues=records[group]
                 refs.append(n)
+                issues.extend(warnings)
                 for k,v in data.items():
                     if not v: continue
                     if k=='line_items': old[k]=(old[k] or [])+v
@@ -70,7 +73,7 @@ def process(doc):
                     elif old[k]!=v:
                         issues.append('Conflicting '+k)
                         old[k]=None
-            else: records[group]=(data,[n],[])
+            else: records[group]=(data,[n],warnings)
             with db() as q:
                 q('insert into sources values(?,?,?,?)',doc,n,location,text)
                 q('update documents set done=? where id=?',n,doc)
@@ -91,8 +94,15 @@ if os.getenv('REDIS_URL'):
     celery=Celery('jobs',broker=os.environ['REDIS_URL'])
     task=celery.task(name='process')(process)
 def enqueue(doc):
-    if os.getenv('REDIS_URL'): task.delay(doc)
-    else: pool.submit(process,doc)
+    if not os.getenv('REDIS_URL'):
+        pool.submit(process,doc)
+        return
+    try:
+        task.apply_async(args=[doc],retry=False)
+    except Exception:
+        with db() as q:
+            if q("update documents set status='failed',error='Queue unavailable. Retry when the worker is connected.' where id=? and status='queued'",doc).rowcount:
+                q('insert into history values(?,?,?)',doc,time.time(),'queue unavailable')
 
 @api.post('/batches',status_code=202)
 def upload(files:list[UploadFile]):
@@ -247,6 +257,12 @@ def search(query:str='',mode:str='keyword',status:str='',offset:int=0):
             raise HTTPException(503,'Embedding service unavailable. Try keyword search.') from exc
         rows=sorted((r for r in rows if r['score']>0.25),key=lambda r:-r['score'])
     return rows[max(offset,0):max(offset,0)+100]
+
+@app.get('/healthz')
+def health():
+    with db() as q:
+        q('select id from documents limit 1').fetchone()
+    return {'status':'ready'}
 
 app.include_router(api)
 if Path('frontend/dist').exists(): app.mount('/',StaticFiles(directory='frontend/dist',html=True))

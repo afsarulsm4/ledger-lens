@@ -1,2 +1,2 @@
-xlwt
-playwright
+xlwt==1.3.0
+playwright==1.66.0

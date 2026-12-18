@@ -7,6 +7,7 @@ x-common: &common
     LLM_URL: ${LLM_URL:-}
     LLM_MODEL: ${LLM_MODEL:-}
     LLM_KEY: ${LLM_KEY:-}
+    AI_LABELS: ${AI_LABELS:-0}
     EMBED_MODEL: ${EMBED_MODEL:-}
   volumes:
     - files:/srv/data
@@ -14,16 +15,26 @@ x-common: &common
     db:
       condition: service_healthy
     redis:
-      condition: service_started
+      condition: service_healthy
 services:
   api:
     <<: *common
-    ports: ["127.0.0.1:8000:8000"]
+    ports: ["127.0.0.1:${APP_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
   worker:
     <<: *common
     command: celery -A app:celery worker --concurrency=2
   redis:
     image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
   db:
     image: postgres:16-alpine
     environment:

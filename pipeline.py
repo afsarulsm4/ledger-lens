@@ -99,7 +99,7 @@ def units(path):
                 im.seek(i)
                 yield f'Frame {i+1}',ocr(im),None
 
-def parse(s,row=None):
+def parse(s,row=None,*,warnings=None):
     data={}
     items=[]
     if row is not None:
@@ -127,6 +127,14 @@ def parse(s,row=None):
                     data[field]=pairs[label]
     data['line_items']=items or None
     result=Invoice(**data)
+    try:
+        enrich(result,s,row)
+    except (subprocess.SubprocessError, OSError, httpx.HTTPError, ValueError, IndexError, KeyError, TypeError) as exc:
+        if warnings is None: raise
+        warnings.append('Generative extraction unavailable ('+type(exc).__name__+'). Review rule-based values.')
+    return result.model_dump()
+
+def enrich(result,s,row):
     if os.getenv('APPLE_LLM')=='1' and row is None and s.strip():
         raw=subprocess.run(['.localenv/bin/extract'],input=s[:6000],text=True,capture_output=True,timeout=90,check=True).stdout
         candidate=Invoice.model_validate_json(raw[raw.index('{'):raw.rindex('}')+1])
@@ -141,11 +149,11 @@ def parse(s,row=None):
         candidate=Invoice.model_validate_json(response.raise_for_status().json()['choices'][0]['message']['content'])
         for k,v in candidate.model_dump().items():
             if k=='line_items' and v:
-                supported=[Item(**item) for item in v if all(x in s for x in item.values() if x)]
+                supported=[Item(**item) for item in v if any(item.values()) and all(x in s for x in item.values() if x)]
                 if supported: result.line_items=supported
             elif isinstance(v,str) and v and v in s and not getattr(result,k):
                 setattr(result,k,v)
-    return result.model_dump()
+
 
 def number(v):
     if v and re.fullmatch(r'-?(?:\d{1,15}|\d{1,3}(?:,\d{3}){1,4})(?:\.\d{1,6})?',v):
