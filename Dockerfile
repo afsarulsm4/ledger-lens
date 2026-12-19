@@ -10,10 +10,10 @@ ARG PIP_DEFAULT_TIMEOUT=300
 ARG PIP_RETRIES=10
 ARG PIP_DISABLE_PIP_VERSION_CHECK=1
 # The pip bundled with Python 3.11 may predate resumable downloads.
-RUN --mount=type=cache,id=ledger-pip,target=/root/.cache/pip,sharing=locked \
+RUN \
     python -m pip install --upgrade "pip>=25.2,<27"
 COPY local.txt requirements.txt ./
-RUN --mount=type=cache,id=ledger-pip,target=/root/.cache/pip,sharing=locked \
+RUN \
     python -m pip install --resume-retries 10 -r requirements.txt && \
     python -m pip check
 COPY app.py excel.py semantic.py pipeline.py prompt.txt schema.sql ./
