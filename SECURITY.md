@@ -1,4 +1,8 @@
-# Dependency review
+# Security and dependency review
+
+The [final host verification](evidence/host-verification.txt) used synthetic inputs, a loopback port and an isolated Compose project. The application probe checked rejection of an unauthenticated search. Temporary test volumes were removed. Passing functional checks does not establish production security, tenant isolation or individual reviewer accountability. The packaged excerpt excludes environment files, credentials and raw build logs.
+
+## Dependency review
 
 The previous local npm install log identified Vite 6.4.2 under GHSA-p4f5-76q4-ffq7. The [GitHub advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) concerns network-exposed development servers. This application only needs a static React build. The build now uses the existing esbuild package directly and has no development server. React versions were left unchanged.
 

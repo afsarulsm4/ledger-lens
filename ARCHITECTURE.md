@@ -1,5 +1,7 @@
 # Implemented architecture
 
+The [19 December host run](evidence/host-verification.txt) verified the four-service Docker path and stored 42 vectors from sentence-transformers/all-MiniLM-L6-v2 in PostgreSQL. The Apple generation probe ran on macOS. The Chromium test used the compiled React UI with FastAPI TestClient. These checks were independent.
+
 ```mermaid
 flowchart LR
   Browser[React static bundle] --> API[FastAPI and bearer token]

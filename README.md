@@ -4,6 +4,12 @@ An invoice review application for PDFs, images, Excel workbooks and CSV files. U
 
 [Submission index](SUBMISSION.md) · [Architecture](ARCHITECTURE.md) · [Database schema](schema.sql) · [Evaluation](EVALUATION.md) · [Browser recording](walkthrough.webm) · [API replay](walkthrough.html)
 
+## Final verification — 19 December 2026
+
+All seven assignment tasks passed the functional checks. The [host log excerpt](evidence/host-verification.txt) records the live Apple model response, Chromium workflow, healthy Docker services and MiniLM retrieval. The [test suite](tests.log) passed 39 tests with no skips. For scope and limitations, see the [evaluation](EVALUATION.md).
+
+The live model returned AB423 and USD 125.00, left the unsupported subtotal empty and missed the supplier Cedar Goods. The separate 1,000-page scan test recovered 977 invoice IDs on the correct pages. Use manual review for financial decisions. These results apply to the tested examples.
+
 ## Docker quick start
 
 The [host deployment check](evidence/docker.txt) passed with Docker Engine 29.10.2 and Compose 5.8.1. If the stack is already running, open [Ledger Lens](http://127.0.0.1:8000) and proceed to the [reviewer walkthrough](README.md#reviewer-walkthrough). No rebuild is required to review a running instance.
@@ -55,7 +61,7 @@ Open http://127.0.0.1:8000 and paste the token. For /docs, use the Authorization
 
 Run `python live_ai.py` on the Mac before enabling APPLE_LLM=1. It sends one synthetic invoice to the Apple system model and checks the exact reference and total with no rule-based fallback. If LLM_URL is set, the probe uses the configured HTTP provider instead. Set LLM_URL to an approved chat completions endpoint, LLM_MODEL to the model identifier and LLM_KEY to the credential. Leave APPLE_LLM unset for HTTP mode. Never commit secrets. The HTTP path sends up to 24,000 characters per non-tabular unit outside the application.
 
-The Apple path processes up to 6,000 characters per page and uses schema-constrained header extraction. Unknown fields remain empty. Model values are accepted only if present in source text. Evidence checks cannot establish that an amount belongs to a particular field. Review uncertain results. The normal worker flags generation failures and retains rule-based extraction. No remote AI service is enabled by default.
+The Apple path processes up to 6,000 characters per page and uses schema-constrained header extraction. The prompt requests empty values for unknown fields. Omissions and incorrect assignments remain possible. Model values are accepted only if present in source text. Evidence checks cannot establish that an amount belongs to a particular field. Review uncertain results. The normal worker flags generation failures and retains rule-based extraction. No remote AI service is enabled by default.
 
 ## Reviewer walkthrough
 
@@ -92,7 +98,7 @@ Differing values for one field remain null until reviewed. Read the original sou
 
 The parser recognizes four-column item tables with common header aliases and reordered columns. Merged cells, unusual number formats and multi-invoice layouts without repeated header boundaries still require manual review. These changes apply to new processing. No migration rewrites prior records or corrections.
 
-To independently test the revision on a Mac with Swift, Apple Intelligence, Docker and Playwright configured, run `bash verify_revision.sh` after the local setup and frontend build. It runs the strict live probe and browser test, then creates a randomly named Docker project with synthetic data on a loopback port. It checks CSV and OCR jobs and tests semantic and hybrid retrieval against unrelated controls. Its cleanup removes the temporary containers and their test volumes only. The browser test refreshes the local recording on success. See `data/revision-host.log` for results. This does not upgrade a running deployment.
+To independently test the revision on a Mac with Swift, Apple Intelligence, Docker and Playwright configured, run `bash verify_revision.sh` after the local setup and frontend build. It runs the strict live probe and browser test, then creates a randomly named Docker project with synthetic data on a loopback port. It checks CSV and OCR jobs and tests semantic and hybrid retrieval against unrelated controls. Its cleanup removes the temporary containers and their test volumes only. The browser test refreshes the local recording on success. Each run writes `data/revision-host.log` locally. The submission includes the [verified excerpt](evidence/host-verification.txt). This does not upgrade a running deployment.
 
 ## Limits and AI disclosure
 

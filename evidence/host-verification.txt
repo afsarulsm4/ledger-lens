@@ -1,0 +1,28 @@
+Ledger Lens | Host verification | 19 December 2026
+Selected lines from data/revision-host.log, numbered as recorded.
+Build output, local paths and repetitive cleanup lines omitted.
+Source SHA-256 a409f5a173a44065d858c2ec1d88a2e9dccfee80acd0a1b07954648c1fadb447
+
+   1  {'invoice_number': 'AB423', 'invoice_date': None, 'supplier_name': None, 'customer_name': 'Pine Works', 'subtotal': None, 'tax': None, 'total': '125.00', 'currency': 'USD', 'line_items': None}
+   2  Live extraction passed
+   5  Browser workflow passed
+   6  Isolated project ledger-check-c35ee4b73858 using sentence-transformers/all-MiniLM-L6-v2
+1019  ledger-check-c35ee4b73858-api-1      ledger-lens:ledger-check-c35ee4b73858   "uvicorn app:app --h…"   api       10 seconds ago   Up 5 seconds (healthy)   127.0.0.1:52913->8000/tcp
+1020  ledger-check-c35ee4b73858-db-1       postgres:16-alpine                      "docker-entrypoint.s…"   db        10 seconds ago   Up 9 seconds (healthy)   5432/tcp
+1021  ledger-check-c35ee4b73858-redis-1    redis:7-alpine                          "docker-entrypoint.s…"   redis     10 seconds ago   Up 9 seconds (healthy)   6379/tcp
+1022  ledger-check-c35ee4b73858-worker-1   ledger-lens:ledger-check-c35ee4b73858   "celery -A app:celer…"   worker    10 seconds ago   Up 5 seconds (healthy)
+1023  Application probe passed for 1769a034c5134f1c8affdc55f8b1dcf2
+1024  OCR worker probe passed
+1025  keyword []
+1026  semantic [('0.csv', 0.9358)]
+1027  hybrid [('0.csv', 0.9358)]
+1028  Semantic and hybrid verification passed
+1029                   model                  | count
+1030  ----------------------------------------+-------
+1031   sentence-transformers/all-MiniLM-L6-v2 |    42
+1032  (1 row)
+1033
+1034  Docker verification passed
+1054   Volume ledger-check-c35ee4b73858_db Removed
+1055   Volume ledger-check-c35ee4b73858_files Removed
+1056   Network ledger-check-c35ee4b73858_default Removed

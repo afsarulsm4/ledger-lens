@@ -1,4 +1,19 @@
-# Synthetic document evaluation
+# Ledger Lens evaluation
+
+## Final host verification — 19 December 2026
+
+All seven assignment tasks passed the functional checks below. The [host log excerpt](evidence/host-verification.txt) preserves the original line numbers. The host tests used a synthetic invoice, a real Chromium browser and an isolated Compose deployment. Each exercised a different path.
+
+| Check | Observed result | Interpretation |
+|---|---|---|
+| Apple Foundation Models, lines 1–2 | AB423, Pine Works, USD 125.00. Date, supplier, subtotal, tax and line items were null. | The [probe](live_ai.py) required the reference, total and four absent fields. It passed after the unsupported subtotal fix. The model missed the supplier Cedar Goods. |
+| Playwright, line 5 | Browser workflow passed. | The [recording](walkthrough.webm) covers the React UI with an in-process FastAPI transport. |
+| Docker, lines 1019–1024 | All four services were healthy. Application and OCR probes passed. | This separate test used the deployed HTTP API, worker and database. |
+| Search, lines 1025–1034 | Keyword search returned no hits. Semantic and hybrid returned 0.csv at 0.9358. PostgreSQL recorded 42 MiniLM embeddings. | For “vehicle repair”, the [probe](verify_semantic.py) expected “Automobile maintenance” ahead of two unrelated controls. The score is a ranking weight, not an accuracy percentage. |
+
+The isolated test stack was removed after verification. The log does not establish current service uptime. The live model probe does not establish complete extraction accuracy.
+
+## Synthetic document evaluation
 
 64 files across seven formats, with separate scanned and digital PDF groups. 80 expected invoices. Header values scored by source order before corrections. Missing fields count as errors. Timings include upload, polling and results via FastAPI TestClient and SQLite.
 
@@ -43,15 +58,15 @@ The previous OCR benchmark used the same 48,766,285-byte image-only PDF workload
 | Task | Evidence from this revision | Scope |
 |---|---|---|
 | 1. Processing | All 64 files completed. Legacy XLS, multi-sheet XLSX, mixed PDF, JPEG, PNG, TIFF, CSV and failure recovery were exercised. | PASS on tested inputs |
-| 2. Extraction | Conflicting totals of 230 and 110 returned null and both values in a warning. Four table variations passed. Mocked generation could not override conflicts. The live local encoder extracted RG923 and Harbor from unfamiliar labels in test_embedding_label_evidence. | Parser PASS. Live generation pending |
+| 2. Extraction | Conflicting totals of 230 and 110 returned null and both values in a warning. Four table variations passed. Mocked generation could not override conflicts. The live local encoder extracted RG923 and Harbor from unfamiliar labels in test_embedding_label_evidence. | PASS with supplier omission disclosed above |
 | 3. Validation | A repeated PDF produced two records with one item each and two duplicate warnings. Repeated page blocks and identical spreadsheet rows were flagged. Distinct spreadsheet items stayed grouped. Unrelated edits preserved conflicts. | PASS on regression cases |
-| 4. API | Auth, upload, status, results, history, search, retry, revision conflicts, comparisons and corrections passed. | PASS in-process |
-| 5. Search | For “vehicle repair”, keyword search returned no hits. Semantic and hybrid ranked “Automobile maintenance” above two unrelated controls. | Local PASS. Docker inference pending |
-| 6. Frontend | The production build and static asset test passed. The earlier browser capture predates the revision. | Build PASS. Fresh Chromium pending |
+| 4. API | Auth, upload, status, results, history, search, retry, revision conflicts, comparisons and corrections passed. | PASS in-process and on Docker smoke tests |
+| 5. Search | For “vehicle repair”, keyword search returned no hits. Semantic and hybrid ranked “Automobile maintenance” above two unrelated controls. | PASS locally and in Docker |
+| 6. Frontend | Production build, static asset test and fresh host Chromium workflow passed. | PASS |
 | 7. Evaluation | Labeled dataset, measured timings, stress workload and negative cases. | PASS on synthetic evaluation |
 
 [Concurrent check](evidence/load.txt) used four concurrent clients with two local workers. All 40 jobs returned the expected total. The input mix was 30 CSV and 10 PNG uploads. This small local run cannot establish sustained production throughput. The scan test was running concurrently.
 
-The live Apple model invocation returned ModelManagerError 1008 in the sandbox. Chromium launch was denied by macOS (1100), and Docker socket access was denied. The prior deployment and browser records are historical evidence only.
+Earlier sandbox attempts encountered Apple ModelManagerError 1008, macOS Chromium launch denial 1100 and Docker socket permission denial. The successful host run above resolved those verification gaps. Real customer documents, sustained production load and multi-user security remain unverified.
 
 The [revised scan run](scan-result.txt) processed the same 1,000 image-only pages in 217.014 seconds and retained 977/1,000 exact ID and page matches. It ran with the initial conflict and grouping changes while further regression work continued. The later same-page segmentation and placeholder checks were covered by the final 39-test suite and the 64-file evaluation. The OCR preprocessing itself was unchanged.

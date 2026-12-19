@@ -1,6 +1,8 @@
 # AI-Powered Document Intelligence System
 
-Implementation plan for Ai Engineer Task 1.3.pdf • Five working days • Design only
+Historical design for Ai Engineer Task 1.3.pdf • Five working days
+
+The original design targets below are preserved for context. See the [implemented architecture](ARCHITECTURE.md) and [submission index](SUBMISSION.md) for the delivered features and limits. The [19 December host verification](evidence/host-verification.txt) passed live extraction, browser, Docker and semantic search probes. Production hardening and independent evaluation remain outside the verified scope.
 
 ## Scope and decisions
 
@@ -149,14 +151,6 @@ Use TLS in deployment, private encrypted storage, restricted database credential
 
 The biggest schedule risks are OCR runtime, model quotas and labeling effort. Start long runs early. If time is tight, defer visual polish, approximate vector indexing and deployment automation. Retain every required workflow and disclose any unverified scale target.
 
-## Submission checklist
+## Submission status
 
-- [ ] Git repository with source, migrations and dependency locks.
-- [ ] README with prerequisites, environment template, setup, run, test and troubleshooting instructions.
-- [ ] Architecture diagram and schema updated to match the implementation.
-- [ ] Working backend and frontend with a reproducible demo account.
-- [ ] Sample PDF, image, Excel and CSV pipelines demonstrated.
-- [ ] Automated tests and saved results.
-- [ ] Evaluation report with actual metrics, dataset description and limitations.
-- [ ] Recorded walkthrough covering upload, progress, evidence, discrepancy, correction, search and failed-job recovery.
-- [ ] Versioned AI prompts and disclosure of AI-assisted development, including planning and human verification.
+The [final checklist](SUBMISSION.md) maps all nine deliverables to the packaged files. The [evaluation report](EVALUATION.md) lists the measured results and limitations.
