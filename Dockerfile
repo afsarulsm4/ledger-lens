@@ -13,6 +13,8 @@ ARG PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN \
     python -m pip install --upgrade "pip>=25.2,<27"
 COPY local.txt requirements.txt ./
+# CPU-only torch: the default Linux wheel pulls multi-GB CUDA/nvidia packages the app never uses.
+RUN python -m pip install --resume-retries 10 torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
 RUN \
     python -m pip install --resume-retries 10 -r requirements.txt && \
     python -m pip check
